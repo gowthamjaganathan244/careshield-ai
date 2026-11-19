@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* The Lambda backend and infrastructure live alongside the app; exclude them from class scanning. */
+@source not "../../backend";
+@source not "../../infra";
+
 /*
  * CareShield AI — The Privacy Laboratory design system.
  * Porcelain surfaces, restrained lavender–blue atmosphere, precise borders.

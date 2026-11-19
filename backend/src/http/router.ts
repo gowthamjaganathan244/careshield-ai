@@ -6,6 +6,7 @@
 import type { APIGatewayProxyEventV2, APIGatewayProxyStructuredResultV2 } from "aws-lambda";
 import { z, ZodError, type ZodType } from "zod";
 import type { Store } from "../data/store";
+import type { Model } from "../ai/bedrock";
 import type { Adapters } from "../services/adapters";
 import { resolvePrincipal, type Principal } from "../security/auth";
 import { Authoriser } from "../security/authz";
@@ -20,6 +21,7 @@ export interface AppDeps {
   store: Store;
   authz: Authoriser;
   adapters: Adapters;
+  model: Model;
 }
 
 export interface Request {

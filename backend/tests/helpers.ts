@@ -1,5 +1,6 @@
 import { createApp, type App } from "../src/app";
 import { InMemoryStore } from "../src/data/store";
+import type { Model } from "../src/ai/bedrock";
 import type { Adapters } from "../src/services/adapters";
 import { validateSettings, type Settings } from "../src/utils/config";
 import { apiEvent } from "../src/local/event";
@@ -23,9 +24,9 @@ export interface TestResponse {
 export class TestClient {
   readonly store: InMemoryStore;
   readonly app: App;
-  constructor(opts: { store?: InMemoryStore; adapters?: Adapters; clock?: () => Date; settings?: Partial<Settings> } = {}) {
+  constructor(opts: { store?: InMemoryStore; adapters?: Adapters; clock?: () => Date; settings?: Partial<Settings>; model?: Model } = {}) {
     this.store = opts.store ?? InMemoryStore.seeded();
-    this.app = createApp({ settings: settings(opts.settings), store: this.store, adapters: opts.adapters, clock: opts.clock });
+    this.app = createApp({ settings: settings(opts.settings), store: this.store, adapters: opts.adapters, clock: opts.clock, model: opts.model });
   }
   async request(method: string, url: string, opts: { user?: string; headers?: Record<string, string>; json?: unknown; body?: string | Buffer } = {}): Promise<TestResponse> {
     const headers: Record<string, string> = { ...(opts.headers ?? {}) };

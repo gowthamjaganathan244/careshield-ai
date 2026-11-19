@@ -1,0 +1,20 @@
+# AWS Amplify Hosting build specification (Next.js app at the repository root).
+# Set NEXT_PUBLIC_API_BASE_URL (API Gateway URL) and Cognito settings as Amplify environment variables.
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - nvm use 22 || true
+        - npm ci
+    build:
+      commands:
+        - npm run build
+  artifacts:
+    baseDirectory: .next
+    files:
+      - "**/*"
+  cache:
+    paths:
+      - .next/cache/**/*
+      - node_modules/**/*
