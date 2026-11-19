@@ -32,12 +32,13 @@ function newCorrelationId(): string {
   return `web-${rand}`;
 }
 
-type RequestOptions = { method?: "GET" | "POST" | "PATCH" | "DELETE"; body?: unknown; signal?: AbortSignal };
+/** asUser: synthetic demo mode only — the backend ignores this header when Cognito authentication is enabled. */
+type RequestOptions = { method?: "GET" | "POST" | "PATCH" | "DELETE"; body?: unknown; signal?: AbortSignal; asUser?: string };
 
 export async function apiRequest<T extends z.ZodType>(
   path: string,
   schema: T,
-  { method = "GET", body, signal }: RequestOptions = {},
+  { method = "GET", body, signal, asUser }: RequestOptions = {},
 ): Promise<z.infer<T>> {
   let res: Response;
   try {
@@ -47,7 +48,7 @@ export async function apiRequest<T extends z.ZodType>(
       headers: {
         "Content-Type": "application/json",
         "X-Correlation-Id": newCorrelationId(),
-        "X-CareShield-Demo-User": getDemoUser(),
+        "X-CareShield-Demo-User": asUser ?? getDemoUser(),
       },
       body: body === undefined ? undefined : JSON.stringify(body),
       cache: "no-store",

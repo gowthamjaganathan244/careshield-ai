@@ -5,7 +5,7 @@ import { Bot, ChevronDown, FileText, Loader2, MessageSquarePlus, ScanSearch } fr
 import Link from "next/link";
 import { useState } from "react";
 import { apiRequest, ApiError } from "@/lib/api/client";
-import { useCaseReviews } from "@/lib/api/hooks";
+import { useAnalyses, useCaseReviews } from "@/lib/api/hooks";
 import { InvestigationState, ReviewDecision, type Annotation, type InvestigationDetail, type SecurityFinding } from "@/lib/api/schemas";
 import { cn } from "@/lib/cn";
 import { formatBytes, formatDateTime, humanise } from "@/lib/format";
@@ -171,11 +171,23 @@ export function FindingInspector({ findings, annotations, onFocus }: { findings:
 }
 
 export function AISummaryCard({ caseId }: { caseId: string }) {
+  const analyses = useAnalyses(caseId);
+  const latest = analyses.data?.[0];
   return (
     <Card title="Bedrock AI summary" icon={<Bot className="size-4 text-violet-strong" aria-hidden />}>
-      <p className="text-[12.5px] text-slate-strong">No AI analysis has been recorded for this investigation.</p>
+      {latest?.response ? (
+        <>
+          <p className="text-[12.5px]">{latest.response.incident_summary}</p>
+          <p className="mt-1 text-[11px] text-slate-strong">
+            {latest.engine} · human review: {latest.human_review.status}
+          </p>
+          <ProvenanceBadge provenance={latest.provenance} className="mt-1" />
+        </>
+      ) : (
+        <p className="text-[12.5px] text-slate-strong">No AI analysis has been recorded for this investigation.</p>
+      )}
       <Link href={`/ai-analyst?case=${caseId}`} className="mt-2 inline-flex text-[12.5px] font-medium text-violet-strong hover:underline">
-        Request a grounded analysis →
+        {latest ? "Open in AI Security Analyst →" : "Request a grounded analysis →"}
       </Link>
     </Card>
   );

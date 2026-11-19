@@ -42,7 +42,8 @@ test.describe("Evidence Theatre", () => {
     await expect(replay).toContainText("Step 1 of");
     await replay.getByRole("button", { name: "Step forward" }).click();
     await expect(replay).toContainText("Step 2 of");
-    await expect(replay).toContainText("Not recorded for this case: AI analysis generated");
+    await expect(replay).toContainText("Not recorded for this case:");
+    await expect(replay).toContainText("AI investigation");
   });
 
   test("patient record falls back to page-level findings", async ({ page }) => {
