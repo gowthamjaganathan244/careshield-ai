@@ -22,10 +22,10 @@ Architecture decisions (2026-11-19): AWS-native only — AWS SAM/CloudFormation 
 - ⬜ Synthetic data generator
 
 ## Phase 2 — Security foundation
-- ⬜ AWS SAM/CloudFormation: KMS, S3, DynamoDB, Cognito, API Gateway, Lambda
-- ⬜ AWS Amplify Hosting for the Next.js frontend
+- 🟡 AWS SAM template (`infra/template.yaml`): KMS, S3 (TLS-only, SSE-KMS, BPA), DynamoDB (entities + append-only audit), Cognito (MFA on), HTTP API + JWT authorizer, Lambda (Node.js 22), EventBridge + DLQ, CloudTrail S3 data events, Bedrock Guardrail, Verified Permissions; opt-in Macie/GuardDuty/Security Hub/Budget. Policy-as-code tests pass; **not deployed** (no AWS identity configured)
+- 🟡 AWS Amplify Hosting build spec (`amplify.yml`); app not yet connected
 - ⬜ Secure upload (presigned, scoped) + authorised document access
-- ⛔ Real AWS verification (needs account + approval)
+- ⛔ Real AWS verification — blocked: no AWS CLI/SAM CLI/profile on the build machine (see `docs/AWS_READINESS.md`)
 
 ## Phase 3 — Privacy Discovery (Macie)
 ## Phase 4 — Evidence Theatre
