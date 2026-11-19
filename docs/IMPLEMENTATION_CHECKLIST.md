@@ -15,7 +15,7 @@ Environment at project start (2026-11-19): no AWS CLI / credentials available on
 - ⬜ Page 04 Threat Intelligence
 - ⬜ Page 05 AI Security Analyst
 - ⬜ Page 06 Audit & Compliance
-- ⬜ Backend scaffold (Python, Pydantic models, tests)
+- ✅ Backend scaffold: Pydantic domain models, synthetic fixtures, default-deny authoriser, append-only audit, FastAPI + Mangum, 27 tests (ruff + mypy strict clean)
 - ⬜ Synthetic data generator
 
 ## Phase 2 — Security foundation
