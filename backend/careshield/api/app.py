@@ -13,11 +13,12 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from ..adapters import Adapters, build_adapters
 from ..authz import Authoriser
 from ..config import Settings, get_settings
 from ..errors import ApiError
 from ..store import InMemoryStore
-from . import routes_core, routes_documents, routes_graph, routes_investigations
+from . import routes_core, routes_discovery, routes_documents, routes_graph, routes_investigations
 
 log = logging.getLogger("careshield.api")
 _CORRELATION_RE = re.compile(r"^[A-Za-z0-9._-]{8,64}$")
@@ -33,7 +34,10 @@ def _error(
 
 
 def create_app(
-    settings: Settings | None = None, store: InMemoryStore | None = None, authz: Authoriser | None = None
+    settings: Settings | None = None,
+    store: InMemoryStore | None = None,
+    authz: Authoriser | None = None,
+    adapters: Adapters | None = None,
 ) -> FastAPI:
     settings = settings or get_settings()
     store = store or InMemoryStore.seeded()
@@ -46,6 +50,7 @@ def create_app(
     app.state.settings = settings
     app.state.store = store
     app.state.authz = authz or Authoriser(store)
+    app.state.adapters = adapters or build_adapters(settings)
 
     app.add_middleware(
         CORSMiddleware,
@@ -96,4 +101,5 @@ def create_app(
     app.include_router(routes_investigations.router)
     app.include_router(routes_investigations.events_router)
     app.include_router(routes_graph.router)
+    app.include_router(routes_discovery.router)
     return app

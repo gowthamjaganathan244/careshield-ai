@@ -35,6 +35,7 @@ from .models import (
     Specimen,
     User,
 )
+from .validation import PendingUpload
 
 
 class InMemoryStore:
@@ -56,6 +57,8 @@ class InMemoryStore:
         self.analyses: dict[str, AIAnalysis] = {}
         self.reviews: dict[str, ReviewDecision] = {}
         self._audit: list[AuditEvent] = []
+        # Upload authorisations awaiting confirmation (short-lived).
+        self.pending_uploads: dict[str, PendingUpload] = {}
         # Provider finding IDs already ingested — enforces idempotent ingestion.
         self.ingested_provider_ids: set[str] = set()
 
