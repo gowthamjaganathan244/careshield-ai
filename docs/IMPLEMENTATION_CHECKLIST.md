@@ -14,7 +14,7 @@ Architecture decision (2026-11-19): AWS-native only — AWS SAM/CloudFormation f
 - ✅ Page 01 Laboratory Overview — environment facts (no false "protected" claims), Specimen Theatre carousel, grounded Privacy Risk Map (React Flow, lazy), active investigations, recent events, Consent & Secure Referral shortcut
 - ✅ Page 02 Privacy Discovery — Specimen Dock secure upload (presigned POST / labelled local intake), targeted Macie jobs with real status polling + setup-required state, findings table with filters, CSMED custom identifier tests incl. false positives, budget-conscious scheduling notes
 - ✅ Page 03 Specimen Investigation (Evidence Theatre) — 3-column workspace, Privacy Microscope (drag/click/keyboard lens, masked-only reveal, demo-coordinate labelling, page-level fallback), 5 lenses (PII, Access + React Flow exposure trace, Encryption, Consent, Events), evidence citations, notes + status approvals, Incident Replay (play/pause/scrub/step, source vs recorded time, out-of-order + missing-stage notices)
-- ⬜ Page 04 Threat Intelligence
+- ✅ Page 04 Threat Intelligence — searchable/filterable/sortable GuardDuty + Security Hub queue, finding details with triage, Attack Path Explorer (recorded vs inferred edges), verified posture checks (not-evaluated states), admin-only labelled AWS sample findings
 - ⬜ Page 05 AI Security Analyst
 - ⬜ Page 06 Audit & Compliance
 - ✅ Backend scaffold: Pydantic domain models, synthetic fixtures, default-deny authoriser, append-only audit, FastAPI + Mangum, 27 tests (ruff + mypy strict clean)

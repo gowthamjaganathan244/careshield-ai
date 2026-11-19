@@ -4,6 +4,8 @@ import { useQuery } from "@tanstack/react-query";
 import { z } from "zod";
 import { apiRequest } from "./client";
 import {
+  Posture,
+  ThreatDetail,
   AccessEvidence,
   ConsentEvidence,
   DocumentPreview,
@@ -142,3 +144,31 @@ export const usePreview = (specimenId: string | null | undefined) =>
     enabled: Boolean(specimenId),
     queryFn: ({ signal }) => apiRequest(`/api/documents/${encodeURIComponent(specimenId!)}/preview`, DocumentPreview, { signal }),
   });
+
+export type ThreatFilters = { q?: string; provider?: string; severity?: string; status?: string; sort?: string };
+
+export const useThreats = (filters: ThreatFilters) => {
+  const qs = new URLSearchParams({ limit: "100" });
+  for (const [k, v] of Object.entries(filters)) if (v) qs.set(k, v);
+  return useQuery({
+    queryKey: ["threats", filters],
+    queryFn: ({ signal }) => apiRequest(`/api/threats/findings?${qs.toString()}`, pageOf(SecurityFinding), { signal }),
+  });
+};
+
+export const useThreatDetail = (id: string | null) =>
+  useQuery({
+    queryKey: ["threats", "detail", id ?? ""],
+    enabled: Boolean(id),
+    queryFn: ({ signal }) => apiRequest(`/api/threats/findings/${encodeURIComponent(id!)}`, ThreatDetail, { signal }),
+  });
+
+export const useAttackPath = (id: string | null) =>
+  useQuery({
+    queryKey: ["threats", "graph", id ?? ""],
+    enabled: Boolean(id),
+    queryFn: ({ signal }) => apiRequest(`/api/threats/findings/${encodeURIComponent(id!)}/graph`, Graph, { signal }),
+  });
+
+export const usePosture = () =>
+  useQuery({ queryKey: ["posture"], queryFn: ({ signal }) => apiRequest("/api/posture", Posture, { signal }) });

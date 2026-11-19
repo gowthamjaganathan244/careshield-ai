@@ -447,3 +447,13 @@ export const ReviewDecision = z.object({
   created_at: z.string(),
 });
 export type ReviewDecision = z.infer<typeof ReviewDecision>;
+
+export const ThreatDetail = z.object({
+  finding: SecurityFinding,
+  related_events: z.array(SecurityEvent),
+  related_findings: z.array(SecurityFinding),
+});
+export type ThreatDetail = z.infer<typeof ThreatDetail>;
+
+export const Posture = z.object({ checks: z.array(PostureCheck), note: z.string() });
+export const SampleResult = z.object({ detector_id: z.string(), finding_types: z.array(z.string()), note: z.string() });
