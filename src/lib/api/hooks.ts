@@ -4,6 +4,10 @@ import { useQuery } from "@tanstack/react-query";
 import { z } from "zod";
 import { apiRequest } from "./client";
 import {
+  AppMapping,
+  AuditPage,
+  ReferralDetail,
+  ReferralSummary,
   AnalysisRecord,
   LabCatalogue,
   LabRun,
@@ -191,3 +195,14 @@ export const useLabCatalogue = () =>
 
 export const useLabRuns = () =>
   useQuery({ queryKey: ["ai", "lab", "runs"], queryFn: ({ signal }) => apiRequest("/api/ai/security-lab/runs", z.array(LabRun), { signal }) });
+
+export type AuditFilters = { action?: string; result?: string; actor?: string; case_id?: string };
+export const useAudit = (f: AuditFilters) => {
+  const qs = new URLSearchParams({ limit: "100" });
+  for (const [k, v] of Object.entries(f)) if (v) qs.set(k, v);
+  return useQuery({ queryKey: ["audit", f], queryFn: ({ signal }) => apiRequest(`/api/audit?${qs.toString()}`, AuditPage, { signal }) });
+};
+export const useReferrals = () => useQuery({ queryKey: ["referrals"], queryFn: ({ signal }) => apiRequest("/api/referrals", z.array(ReferralSummary), { signal }) });
+export const useReferral = (id: string | null) =>
+  useQuery({ queryKey: ["referrals", id ?? ""], enabled: Boolean(id), queryFn: ({ signal }) => apiRequest(`/api/referrals/${encodeURIComponent(id!)}`, ReferralDetail, { signal }) });
+export const useAppMapping = () => useQuery({ queryKey: ["app-mapping"], queryFn: ({ signal }) => apiRequest("/api/compliance/app-mapping", AppMapping, { signal }) });

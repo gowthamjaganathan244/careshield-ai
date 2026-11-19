@@ -545,3 +545,76 @@ export const LabRun = z.object({
 });
 export type LabRun = z.infer<typeof LabRun>;
 export const LabCatalogue = z.object({ tests: z.array(z.object({ id: z.string(), name: z.string(), category: z.string() })), bedrock_available: z.boolean() });
+
+export const AuditEvent = z.object({
+  id: z.string(),
+  org_id: z.string(),
+  timestamp: z.string(),
+  actor: z.string(),
+  resource: z.string(),
+  action: z.string(),
+  result: z.enum(["success", "denied", "failure"]),
+  source: z.string(),
+  case_id: z.string().nullable(),
+  correlation_id: z.string(),
+  metadata: z.record(z.string(), z.union([z.string(), z.number(), z.boolean(), z.null()])).optional(),
+});
+export type AuditEvent = z.infer<typeof AuditEvent>;
+export const AuditPage = z.object({ items: z.array(AuditEvent), next_cursor: z.string().nullable(), total: z.number(), protection: z.string() });
+
+export const FhirResource = z.looseObject({ resourceType: z.string(), id: z.string() });
+export type FhirResource = z.infer<typeof FhirResource>;
+export const FhirValidation = z.object({ resourceType: z.string(), id: z.string(), valid: z.boolean(), errors: z.array(z.string()) });
+
+export const ReferralSummary = z.object({
+  id: z.string(),
+  specimen_id: z.string(),
+  case_id: z.string().nullable(),
+  patient_id: z.string(),
+  requester_id: z.string(),
+  performer_id: z.string(),
+  created_at: z.string(),
+  provenance: z.string(),
+  grants: z.array(ReferralAccessGrant),
+});
+export type ReferralSummary = z.infer<typeof ReferralSummary>;
+
+export const ReferralDetail = z.object({
+  referral: z.looseObject({
+    id: z.string(),
+    case_id: z.string().nullable(),
+    requester_id: z.string(),
+    performer_id: z.string(),
+    provenance: z.string(),
+    resources: z.object({
+      organization: FhirResource,
+      requester: FhirResource,
+      performer: FhirResource,
+      patient: FhirResource,
+      service_request: FhirResource,
+      document_reference: FhirResource,
+      consents: z.array(FhirResource),
+    }),
+  }),
+  validation: z.array(FhirValidation),
+  grants: z.array(ReferralAccessGrant),
+  decisions: z.array(AuthorisationDecision),
+  events: z.array(SecurityEvent),
+  limitations: z.array(z.string()),
+});
+export type ReferralDetail = z.infer<typeof ReferralDetail>;
+
+export const AppMapping = z.object({
+  disclaimer: z.string(),
+  principles: z.array(z.object({
+    principle: z.string(),
+    controls: z.array(z.string()),
+    evidence: z.array(z.string()),
+    coverage: z.string(),
+    limitations: z.array(z.string()),
+    review: z.string(),
+  })),
+});
+export type AppMapping = z.infer<typeof AppMapping>;
+
+export const ReportOut = z.object({ report: z.looseObject({ title: z.string() }), markdown: z.string() });

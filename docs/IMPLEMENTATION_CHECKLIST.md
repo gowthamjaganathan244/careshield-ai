@@ -17,7 +17,7 @@ Architecture decisions (2026-11-19): AWS-native only — AWS SAM/CloudFormation 
 - ✅ Page 03 Specimen Investigation (Evidence Theatre) — 3-column workspace, Privacy Microscope (drag/click/keyboard lens, masked-only reveal, demo-coordinate labelling, page-level fallback), 5 lenses (PII, Access + React Flow exposure trace, Encryption, Consent, Events), evidence citations, notes + status approvals, Incident Replay (play/pause/scrub/step, source vs recorded time, out-of-order + missing-stage notices)
 - ✅ Page 04 Threat Intelligence — searchable/filterable/sortable GuardDuty + Security Hub queue, finding details with triage, Attack Path Explorer (recorded vs inferred edges), verified posture checks (not-evaluated states), admin-only labelled AWS sample findings
 - ✅ Page 05 AI Security Analyst — AI Investigator (authorised + redacted evidence preview, cited structured answers, safeguards panel, human review) and AI Security Laboratory tab (8 executed tests, Passed/Failed/Not run/Blocked, assertions, history). Bedrock itself NOT verified (not configured)
-- ⬜ Page 06 Audit & Compliance
+- ✅ Page 06 Audit & Compliance — Consent & Secure Referral workflow (FHIR R4-validated resources, grant → allow → withdraw → deny, timeline, limitations), filterable audit trail, APP 6/11/12 evidence mapping, deterministic redacted report export; Settings page
 - ✅ Backend: TypeScript (strict) AWS Lambda backend — Zod contracts, synthetic fixtures, default-deny authoriser, append-only audit table design, in-memory + DynamoDB stores, API Gateway v2 router (migrated from an initial Python prototype; see docs/MIGRATION.md)
 - ⬜ Synthetic data generator
 

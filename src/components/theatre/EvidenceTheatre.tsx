@@ -176,7 +176,7 @@ export function EvidenceTheatre({ caseId }: { caseId: string }) {
       </div>
 
       {timeline.data ? (
-        <IncidentReplay timeline={timeline.data} index={Math.min(replayIndex, Math.max(0, events.length - 1))} onIndexChange={setReplayIndex} />
+        <IncidentReplay timeline={timeline.data} index={Math.min(replayIndex, Math.max(0, events.length - 1))} onIndexChange={setReplayIndex} scenario={d.investigation.scenario} />
       ) : timeline.isError ? (
         <ErrorState error={timeline.error} />
       ) : (
