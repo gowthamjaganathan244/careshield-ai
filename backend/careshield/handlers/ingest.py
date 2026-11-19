@@ -19,14 +19,19 @@ from collections.abc import Callable
 from typing import Any
 
 from ..ingest.macie import InvalidFinding, normalise_macie_finding
-from ..ingest.service import IngestResult, ingest_finding
-from ..models import Provenance
+from ..ingest.service import ingest_finding
+from ..ingest.threats import normalise_guardduty_finding, normalise_securityhub_finding
+from ..models import Provenance, SecurityFinding
 from ..store import InMemoryStore
 
 log = logging.getLogger("careshield.ingest")
 log.setLevel(logging.INFO)
 
-ACCEPTED = {("aws.macie", "Macie Finding")}
+ACCEPTED = {
+    ("aws.macie", "Macie Finding"),
+    ("aws.guardduty", "GuardDuty Finding"),
+    ("aws.securityhub", "Security Hub Findings - Imported"),
+}
 
 
 class RejectedEvent(ValueError):
@@ -47,27 +52,45 @@ def _validate_envelope(event: dict[str, Any]) -> tuple[str, str, dict[str, Any]]
     return str(source), str(dtype), detail
 
 
+def _normalise(source: str, detail: dict[str, Any], org_id: str) -> list[SecurityFinding]:
+    if source == "aws.macie":
+        return [normalise_macie_finding(detail, org_id, Provenance.LIVE_AWS)]
+    if source == "aws.guardduty":
+        return [normalise_guardduty_finding(detail, org_id, Provenance.LIVE_AWS)]
+    findings = detail.get("findings")
+    if not isinstance(findings, list) or not findings:
+        raise InvalidFinding("Security Hub event has no findings")
+    return [normalise_securityhub_finding(f, org_id, Provenance.LIVE_AWS) for f in findings]
+
+
 def process_event(event: dict[str, Any], store: InMemoryStore, org_id: str) -> dict[str, Any]:
     try:
         source, _, detail = _validate_envelope(event)
-        finding = normalise_macie_finding(detail, org_id, Provenance.LIVE_AWS)
+        findings = _normalise(source, detail, org_id)
     except (RejectedEvent, InvalidFinding) as exc:
         log.warning(json.dumps({"msg": "event rejected", "reason": str(exc), "event_id": event.get("id")}))
         return {"status": "rejected", "reason": str(exc)}
-    result: IngestResult = ingest_finding(store, finding)
-    log.info(
-        json.dumps(
-            {
-                "msg": "finding ingested",
-                "outcome": result.outcome,
-                "finding_id": result.finding_id,
-                "case_id": result.case_id,
-                "event_id": event.get("id"),
-                "source": source,
-            }
+    results = [ingest_finding(store, f) for f in findings]
+    for r in results:
+        log.info(
+            json.dumps(
+                {
+                    "msg": "finding ingested",
+                    "outcome": r.outcome,
+                    "finding_id": r.finding_id,
+                    "case_id": r.case_id,
+                    "event_id": event.get("id"),
+                    "source": source,
+                }
+            )
         )
-    )
-    return {"status": result.outcome, "finding_id": result.finding_id, "case_id": result.case_id}
+    first = results[0]
+    return {
+        "status": first.outcome,
+        "finding_id": first.finding_id,
+        "case_id": first.case_id,
+        "results": [r.outcome for r in results],
+    }
 
 
 def make_handler(

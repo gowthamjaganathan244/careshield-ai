@@ -347,6 +347,88 @@ class UnavailableMacie:
         raise SetupRequired("Amazon Macie")
 
 
+# --------------------------------------------------------------------------- guardduty & cloudtrail
+
+SAMPLE_FINDING_TYPES = [
+    "Policy:S3/BucketBlockPublicAccessDisabled",
+    "Discovery:S3/AnomalousBehavior",
+    "UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS",
+]
+
+
+class GuardDuty(Protocol):
+    live: bool
+
+    def create_sample_findings(self, finding_types: list[str]) -> str: ...
+
+
+class GuardDutyClient:
+    live = True
+
+    def __init__(self, settings: Settings, client: Any | None = None) -> None:
+        import boto3
+
+        self.gd = client or boto3.client("guardduty", region_name=settings.region)
+
+    def create_sample_findings(self, finding_types: list[str]) -> str:
+        detectors = self.gd.list_detectors().get("DetectorIds", [])
+        if not detectors:
+            raise ApiError(409, "guardduty_disabled", "GuardDuty has no detector in this Region")
+        self.gd.create_sample_findings(DetectorId=detectors[0], FindingTypes=finding_types)
+        return str(detectors[0])
+
+
+class UnavailableGuardDuty:
+    live = False
+
+    def create_sample_findings(self, finding_types: list[str]) -> str:
+        raise SetupRequired("Amazon GuardDuty")
+
+
+class CloudTrail(Protocol):
+    live: bool
+
+    def data_event_checks(self, bucket: str) -> list[PostureCheck]: ...
+
+
+class CloudTrailClient:
+    live = True
+
+    def __init__(self, settings: Settings, client: Any | None = None) -> None:
+        import boto3
+
+        self.ct = client or boto3.client("cloudtrail", region_name=settings.region)
+
+    def data_event_checks(self, bucket: str) -> list[PostureCheck]:
+        trails = self.ct.describe_trails(includeShadowTrails=False).get("trailList", [])
+        if not trails:
+            return [PostureCheck("cloudtrail_trail", "CloudTrail trail exists", "failed", "No trail in this Region")]
+        covered = False
+        names: list[str] = []
+        for t in trails:
+            sel = self.ct.get_event_selectors(TrailName=t["TrailARN"])
+            names.append(str(t.get("Name")))
+            blob = str(sel.get("AdvancedEventSelectors") or sel.get("EventSelectors") or "")
+            if "AWS::S3::Object" in blob and (bucket in blob or "arn:aws:s3" in blob):
+                covered = True
+        return [
+            PostureCheck("cloudtrail_trail", "CloudTrail trail exists", "passed", ", ".join(names)),
+            PostureCheck(
+                "cloudtrail_s3_data_events",
+                "S3 object-level data events for intake bucket",
+                "passed" if covered else "failed",
+                "Data event selector covers S3 objects" if covered else "No S3 object data-event selector found",
+            ),
+        ]
+
+
+class UnavailableCloudTrail:
+    live = False
+
+    def data_event_checks(self, bucket: str) -> list[PostureCheck]:
+        return []
+
+
 # --------------------------------------------------------------------------- wiring
 
 
@@ -354,6 +436,8 @@ class UnavailableMacie:
 class Adapters:
     storage: Storage
     macie: Macie
+    guardduty: GuardDuty = field(default_factory=UnavailableGuardDuty)
+    cloudtrail: CloudTrail = field(default_factory=UnavailableCloudTrail)
 
 
 def build_adapters(settings: Settings) -> Adapters:
@@ -362,4 +446,9 @@ def build_adapters(settings: Settings) -> Adapters:
     import boto3
 
     account = boto3.client("sts", region_name=settings.region).get_caller_identity()["Account"]
-    return Adapters(storage=S3Storage(settings), macie=MacieClient(settings, account))
+    return Adapters(
+        storage=S3Storage(settings),
+        macie=MacieClient(settings, account),
+        guardduty=GuardDutyClient(settings),
+        cloudtrail=CloudTrailClient(settings),
+    )

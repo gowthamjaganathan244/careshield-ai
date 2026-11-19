@@ -25,6 +25,7 @@ from . import (
     routes_evidence,
     routes_graph,
     routes_investigations,
+    routes_threats,
 )
 
 log = logging.getLogger("careshield.api")
@@ -110,4 +111,5 @@ def create_app(
     app.include_router(routes_graph.router)
     app.include_router(routes_discovery.router)
     app.include_router(routes_evidence.router)
+    app.include_router(routes_threats.router)
     return app
