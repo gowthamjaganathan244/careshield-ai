@@ -15,10 +15,19 @@ export default defineConfig({
     { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
     { name: "mobile", use: { ...devices["Pixel 7"] } },
   ],
-  webServer: {
-    command: `npm run start -- -p ${PORT}`,
-    url: `http://127.0.0.1:${PORT}/laboratory`,
-    reuseExistingServer: !process.env.CI,
-    timeout: 120_000,
-  },
+  webServer: [
+    {
+      // Backend in explicitly synthetic mode with demo identities (never used against AWS).
+      command: "DATA_MODE=synthetic AUTH_MODE=demo ../backend/.venv/bin/uvicorn careshield.api.main:app --app-dir ../backend --port 8787",
+      url: "http://127.0.0.1:8787/api/health",
+      reuseExistingServer: !process.env.CI,
+      timeout: 60_000,
+    },
+    {
+      command: `npm run start -- -p ${PORT}`,
+      url: `http://127.0.0.1:${PORT}/laboratory`,
+      reuseExistingServer: !process.env.CI,
+      timeout: 120_000,
+    },
+  ],
 });

@@ -1,0 +1,229 @@
+import { z } from "zod";
+
+/** Zod schemas mirroring backend Pydantic models. Responses are validated at the edge. */
+
+export const Provenance = z.enum(["live_aws", "aws_sample", "synthetic_fixture", "application"]);
+export type Provenance = z.infer<typeof Provenance>;
+
+export const Severity = z.enum(["informational", "low", "medium", "high", "critical"]);
+export type Severity = z.infer<typeof Severity>;
+
+export const Role = z.enum([
+  "security_admin",
+  "security_analyst",
+  "clinic_admin",
+  "referring_clinician",
+  "specialist",
+]);
+export type Role = z.infer<typeof Role>;
+
+export const Me = z.object({
+  id: z.string(),
+  org_id: z.string(),
+  display_name: z.string(),
+  roles: z.array(Role),
+  mfa: z.boolean(),
+  auth_method: z.string(),
+});
+export type Me = z.infer<typeof Me>;
+
+export const Integration = z.object({
+  key: z.string(),
+  name: z.string(),
+  status: z.enum(["connected", "not_configured", "synthetic_fixture", "error"]),
+  detail: z.string(),
+});
+export type Integration = z.infer<typeof Integration>;
+
+export const EnvironmentStatus = z.object({
+  organisation: z.string(),
+  environment: z.string(),
+  region: z.string(),
+  data_mode: z.enum(["synthetic", "aws"]),
+  auth_mode: z.enum(["demo", "cognito"]),
+  synthetic: z.boolean(),
+  data_freshness: z.string().nullable(),
+  integrations: z.array(Integration),
+});
+export type EnvironmentStatus = z.infer<typeof EnvironmentStatus>;
+
+export const ClassificationStatus = z.enum([
+  "not_scanned",
+  "pending",
+  "running",
+  "classified",
+  "no_findings",
+  "unsupported",
+  "failed",
+]);
+export type ClassificationStatus = z.infer<typeof ClassificationStatus>;
+
+export const EncryptionInfo = z.object({
+  algorithm: z.enum(["aws:kms", "AES256", "unknown"]),
+  kms_key_ref: z.string().nullable(),
+  bucket_key_enabled: z.boolean().nullable(),
+  verified: z.boolean(),
+  provenance: Provenance,
+});
+
+export const Specimen = z.object({
+  id: z.string(),
+  org_id: z.string(),
+  filename: z.string(),
+  content_type: z.string(),
+  size_bytes: z.number(),
+  pages: z.number(),
+  sha256: z.string(),
+  bucket: z.string(),
+  object_key: z.string(),
+  kind: z.string(),
+  uploaded_by: z.string(),
+  uploaded_at: z.string(),
+  classification_status: ClassificationStatus,
+  encryption: EncryptionInfo,
+  owner_id: z.string(),
+  provenance: Provenance,
+});
+export type Specimen = z.infer<typeof Specimen>;
+
+export const SpecimenSummary = z.object({
+  specimen: Specimen,
+  finding_count: z.number().nullable(),
+  highest_severity: Severity.nullable(),
+  investigation_id: z.string().nullable(),
+});
+export type SpecimenSummary = z.infer<typeof SpecimenSummary>;
+
+export const PageOccurrence = z.object({
+  page_number: z.number(),
+  line_start: z.number().nullable(),
+  line_end: z.number().nullable(),
+});
+
+export const Detection = z.object({
+  type: z.string(),
+  category: z.string(),
+  count: z.number(),
+  occurrences: z.array(PageOccurrence),
+});
+export type Detection = z.infer<typeof Detection>;
+
+export const FindingProvider = z.enum(["macie", "guardduty", "security_hub"]);
+export type FindingProvider = z.infer<typeof FindingProvider>;
+
+export const SecurityFinding = z.object({
+  id: z.string(),
+  org_id: z.string(),
+  provider: FindingProvider,
+  provider_finding_id: z.string(),
+  type: z.string(),
+  title: z.string(),
+  description: z.string(),
+  provider_severity: Severity,
+  triage_priority: z.enum(["p1", "p2", "p3", "p4", "untriaged"]),
+  workflow_status: z.enum(["new", "notified", "suppressed", "resolved"]),
+  resource: z.object({ type: z.string(), identifier: z.string(), region: z.string() }),
+  specimen_id: z.string().nullable(),
+  job_id: z.string().nullable(),
+  investigation_id: z.string().nullable(),
+  detections: z.array(Detection),
+  first_observed_at: z.string(),
+  last_observed_at: z.string(),
+  recommended_steps: z.array(z.string()),
+  provenance: Provenance,
+});
+export type SecurityFinding = z.infer<typeof SecurityFinding>;
+
+export const InvestigationState = z.enum(["open", "triage", "in_review", "contained", "closed"]);
+export type InvestigationState = z.infer<typeof InvestigationState>;
+
+export const Investigation = z.object({
+  id: z.string(),
+  org_id: z.string(),
+  title: z.string(),
+  specimen_id: z.string().nullable(),
+  finding_ids: z.array(z.string()),
+  finding_source: z.string(),
+  priority: z.enum(["p1", "p2", "p3", "p4", "untriaged"]),
+  owner_id: z.string(),
+  state: InvestigationState,
+  created_at: z.string(),
+  last_activity_at: z.string(),
+  scenario: z.string().nullable(),
+  provenance: Provenance,
+});
+export type Investigation = z.infer<typeof Investigation>;
+
+export const EvidenceReference = z.object({
+  id: z.string(),
+  org_id: z.string(),
+  case_id: z.string(),
+  kind: z.string(),
+  target_id: z.string(),
+  label: z.string(),
+  summary: z.string(),
+  provenance: Provenance,
+});
+export type EvidenceReference = z.infer<typeof EvidenceReference>;
+
+export const SecurityEvent = z.object({
+  id: z.string(),
+  org_id: z.string(),
+  case_id: z.string().nullable(),
+  correlation_id: z.string(),
+  type: z.string(),
+  source: z.string(),
+  occurred_at: z.string(),
+  ingested_at: z.string().nullable(),
+  summary: z.string(),
+  actor: z.string().nullable(),
+  resource: z.string().nullable(),
+  evidence_ids: z.array(z.string()),
+  provenance: Provenance,
+});
+export type SecurityEvent = z.infer<typeof SecurityEvent>;
+
+export const InvestigationDetail = z.object({
+  investigation: Investigation,
+  specimen: Specimen.nullable(),
+  findings: z.array(SecurityFinding),
+  evidence: z.array(EvidenceReference),
+  owner_name: z.string(),
+});
+export type InvestigationDetail = z.infer<typeof InvestigationDetail>;
+
+export const Timeline = z.object({
+  case_id: z.string(),
+  events: z.array(SecurityEvent),
+  ordering: z.string(),
+  out_of_order_ingestion: z.array(z.string()),
+});
+export type Timeline = z.infer<typeof Timeline>;
+
+export const Annotation = z.object({
+  id: z.string(),
+  specimen_id: z.string(),
+  detection_type: z.string(),
+  label: z.string(),
+  page: z.number(),
+  basis: z.enum(["macie_page_level", "demo_fixture_coordinates"]),
+  x: z.number().nullable(),
+  y: z.number().nullable(),
+  w: z.number().nullable(),
+  h: z.number().nullable(),
+  masked_preview: z.string(),
+});
+export type Annotation = z.infer<typeof Annotation>;
+
+export function pageOf<T extends z.ZodType>(item: T) {
+  return z.object({ items: z.array(item), next_cursor: z.string().nullable(), total: z.number() });
+}
+
+export const ApiErrorBody = z.object({
+  error: z.object({
+    code: z.string(),
+    message: z.string(),
+    correlation_id: z.string(),
+    details: z.array(z.object({ field: z.string(), issue: z.string() })).optional(),
+  }),
+});
