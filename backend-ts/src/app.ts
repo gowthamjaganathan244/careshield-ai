@@ -8,6 +8,8 @@ import { buildAdapters, syntheticAdapters, type Adapters } from "./services/adap
 import { registerCore } from "./services/api/core";
 import { registerDiscovery } from "./services/api/discovery";
 import { registerDocuments } from "./services/api/documents";
+import { registerEvidence } from "./services/api/evidence";
+import { registerThreats } from "./services/api/threats";
 import { registerGraph } from "./services/api/graph";
 import { registerInvestigations } from "./services/api/investigations";
 import { loadSettings, type Settings } from "./utils/config";
@@ -19,6 +21,8 @@ export function buildRouter(): Router {
   registerInvestigations(r);
   registerGraph(r);
   registerDiscovery(r);
+  registerEvidence(r);
+  registerThreats(r);
   return r;
 }
 

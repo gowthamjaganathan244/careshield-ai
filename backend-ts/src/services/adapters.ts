@@ -177,7 +177,7 @@ export class LocalIntake implements Storage {
   async read(key: string, bytes: number) {
     return (this.objects.get(key)?.body ?? new Uint8Array()).slice(0, bytes);
   }
-  async posture(): Promise<PostureCheck[]> {
+  async posture(_bucket: string): Promise<PostureCheck[]> {
     return [];
   }
 }
