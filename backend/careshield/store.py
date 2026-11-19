@@ -28,6 +28,7 @@ from .models import (
     EvidenceReference,
     Investigation,
     Organisation,
+    PreviewLine,
     ReferralAccessGrant,
     ReviewDecision,
     SecurityEvent,
@@ -56,6 +57,7 @@ class InMemoryStore:
         self.decisions: dict[str, AuthorisationDecision] = {}
         self.analyses: dict[str, AIAnalysis] = {}
         self.reviews: dict[str, ReviewDecision] = {}
+        self.previews: dict[str, list[PreviewLine]] = {}
         self._audit: list[AuditEvent] = []
         # Upload authorisations awaiting confirmation (short-lived).
         self.pending_uploads: dict[str, PendingUpload] = {}
@@ -80,6 +82,7 @@ class InMemoryStore:
         s._load(s.consents, fixtures.CONSENTS)
         s._load(s.decisions, fixtures.DECISIONS)
         s._load(s.reviews, fixtures.REVIEWS)
+        s.previews = {k: [line.model_copy() for line in v] for k, v in fixtures.PREVIEWS.items()}
         s.ingested_provider_ids = {f.provider_finding_id for f in fixtures.FINDINGS}
         return s
 

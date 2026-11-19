@@ -55,6 +55,7 @@ class Storage(Protocol):
     def head(self, key: str) -> ObjectInfo | None: ...
     def read_head(self, key: str, n: int) -> bytes: ...
     def read_all(self, key: str, limit: int) -> bytes: ...
+    def posture(self, bucket: str) -> list[PostureCheck]: ...
 
 
 class S3Storage:
@@ -125,6 +126,66 @@ class S3Storage:
         body: bytes = self.s3.get_object(Bucket=self.bucket, Key=key, Range=f"bytes=0-{limit - 1}")["Body"].read()
         return body
 
+    def posture(self, bucket: str) -> list[PostureCheck]:
+        return s3_posture(self.s3, bucket)
+
+
+@dataclass(frozen=True)
+class PostureCheck:
+    key: str
+    label: str
+    status: Literal["passed", "failed", "not_evaluated", "error"]
+    detail: str
+
+
+def s3_posture(s3: Any, bucket: str) -> list[PostureCheck]:
+    """Read-only bucket checks. Anything that cannot be read is reported as not evaluated — never passed."""
+    from botocore.exceptions import ClientError
+
+    checks: list[PostureCheck] = []
+
+    def run(key: str, label: str, fn: Any) -> None:
+        try:
+            status, detail = fn()
+            checks.append(PostureCheck(key, label, status, detail))
+        except ClientError as exc:
+            code = exc.response.get("Error", {}).get("Code", "Error")
+            if code in ("AccessDenied", "AccessDeniedException"):
+                checks.append(PostureCheck(key, label, "not_evaluated", "Insufficient permission to read"))
+            elif code in ("NoSuchPublicAccessBlockConfiguration", "ServerSideEncryptionConfigurationNotFoundError"):
+                checks.append(PostureCheck(key, label, "failed", f"Not configured ({code})"))
+            else:
+                checks.append(PostureCheck(key, label, "error", code))
+
+    def pab() -> tuple[str, str]:
+        c = s3.get_public_access_block(Bucket=bucket)["PublicAccessBlockConfiguration"]
+        ok = all(
+            c.get(k) for k in ("BlockPublicAcls", "IgnorePublicAcls", "BlockPublicPolicy", "RestrictPublicBuckets")
+        )
+        return ("passed" if ok else "failed"), ", ".join(f"{k}={v}" for k, v in c.items())
+
+    def enc() -> tuple[str, str]:
+        rules = s3.get_bucket_encryption(Bucket=bucket)["ServerSideEncryptionConfiguration"]["Rules"]
+        d = rules[0]["ApplyServerSideEncryptionByDefault"]
+        ok = d.get("SSEAlgorithm") == "aws:kms"
+        return ("passed" if ok else "failed"), f"{d.get('SSEAlgorithm')} key={d.get('KMSMasterKeyID', 'default')}"
+
+    def versioning() -> tuple[str, str]:
+        v = s3.get_bucket_versioning(Bucket=bucket).get("Status", "Disabled")
+        return ("passed" if v == "Enabled" else "failed"), f"Versioning {v}"
+
+    def policy_status() -> tuple[str, str]:
+        public = s3.get_bucket_policy_status(Bucket=bucket)["PolicyStatus"]["IsPublic"]
+        return (
+            "failed" if public else "passed"
+        ), "Bucket policy is public" if public else "Bucket policy is not public"
+
+    run("s3_public_access_block", "S3 Block Public Access (bucket)", pab)
+    run("s3_default_encryption", "Default encryption is SSE-KMS", enc)
+    run("s3_versioning", "Object versioning", versioning)
+    run("s3_policy_not_public", "Bucket policy not public", policy_status)
+    return checks
+
 
 @dataclass
 class LocalIntake:
@@ -163,6 +224,9 @@ class LocalIntake:
 
     def read_all(self, key: str, limit: int) -> bytes:
         return self.objects[key][0][:limit]
+
+    def posture(self, bucket: str) -> list[PostureCheck]:
+        return []
 
 
 # --------------------------------------------------------------------------- macie

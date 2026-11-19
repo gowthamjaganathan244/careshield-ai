@@ -301,6 +301,15 @@ class Annotation(Model):
     masked_preview: str  # never the raw value
 
 
+class PreviewLine(Model):
+    """A line of a redacted document preview. Sensitive values are represented only by annotations."""
+
+    y: float
+    x: float
+    text: str
+    kind: Literal["heading", "title", "notice", "label", "body"]
+
+
 # --------------------------------------------------------------------------- referral & authz
 
 

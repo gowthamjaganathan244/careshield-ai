@@ -18,7 +18,14 @@ from ..authz import Authoriser
 from ..config import Settings, get_settings
 from ..errors import ApiError
 from ..store import InMemoryStore
-from . import routes_core, routes_discovery, routes_documents, routes_graph, routes_investigations
+from . import (
+    routes_core,
+    routes_discovery,
+    routes_documents,
+    routes_evidence,
+    routes_graph,
+    routes_investigations,
+)
 
 log = logging.getLogger("careshield.api")
 _CORRELATION_RE = re.compile(r"^[A-Za-z0-9._-]{8,64}$")
@@ -102,4 +109,5 @@ def create_app(
     app.include_router(routes_investigations.events_router)
     app.include_router(routes_graph.router)
     app.include_router(routes_discovery.router)
+    app.include_router(routes_evidence.router)
     return app
