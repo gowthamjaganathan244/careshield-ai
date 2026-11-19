@@ -1,10 +1,12 @@
 /** Application factory: wires settings, store, authoriser, adapters and routes. */
 import type { APIGatewayProxyEventV2, APIGatewayProxyStructuredResultV2 } from "aws-lambda";
+import { buildModel, type Model } from "./ai/bedrock";
 import { createDynamoStore } from "./data/dynamo";
 import { InMemoryStore, type Store } from "./data/store";
 import { dispatch, Router, type AppDeps } from "./http/router";
 import { Authoriser } from "./security/authz";
 import { buildAdapters, syntheticAdapters, type Adapters } from "./services/adapters";
+import { registerAI } from "./services/api/ai";
 import { registerCore } from "./services/api/core";
 import { registerDiscovery } from "./services/api/discovery";
 import { registerDocuments } from "./services/api/documents";
@@ -23,6 +25,7 @@ export function buildRouter(): Router {
   registerDiscovery(r);
   registerEvidence(r);
   registerThreats(r);
+  registerAI(r);
   return r;
 }
 
@@ -31,13 +34,14 @@ export interface App {
   handle(event: APIGatewayProxyEventV2): Promise<APIGatewayProxyStructuredResultV2>;
 }
 
-export function createApp(opts: { settings: Settings; store?: Store; adapters?: Adapters; clock?: () => Date }): App {
+export function createApp(opts: { settings: Settings; store?: Store; adapters?: Adapters; clock?: () => Date; model?: Model }): App {
   const store = opts.store ?? InMemoryStore.seeded();
   const deps: AppDeps = {
     settings: opts.settings,
     store,
     authz: new Authoriser(store, opts.clock),
     adapters: opts.adapters ?? syntheticAdapters(),
+    model: opts.model ?? buildModel(opts.settings),
   };
   const router = buildRouter();
   return { deps, handle: (event) => dispatch(router, event, deps) };
