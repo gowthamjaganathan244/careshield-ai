@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-/** Zod schemas mirroring backend Pydantic models. Responses are validated at the edge. */
+/** Zod schemas mirroring the backend's Zod contracts. Responses are validated at the edge. */
 
 export const Provenance = z.enum(["live_aws", "aws_sample", "synthetic_fixture", "application"]);
 export type Provenance = z.infer<typeof Provenance>;

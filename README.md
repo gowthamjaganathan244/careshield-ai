@@ -20,7 +20,8 @@ Discover → Examine → Trace → Explain → Review → Respond → Prove
 
 - **Infrastructure as Code:** AWS SAM (CloudFormation) — no third-party IaC
 - **Frontend hosting:** AWS Amplify Hosting (Next.js)
-- **Backend:** Amazon API Gateway (HTTP API, Cognito JWT authorizer) → AWS Lambda (Python)
+- **Backend:** Amazon API Gateway (HTTP API, Cognito JWT authorizer) → AWS Lambda (Node.js 22 + TypeScript, AWS SDK v3, Zod)
+- **Incident response:** AWS Step Functions + Amazon EventBridge + AWS Lambda
 - **Data:** Amazon S3 (private, SSE-KMS), AWS KMS, Amazon DynamoDB
 - **Identity & authorisation:** Amazon Cognito, Amazon Verified Permissions (Cedar)
 - **Security services:** Amazon Macie, Amazon GuardDuty, AWS Security Hub CSPM, AWS CloudTrail, Amazon EventBridge
@@ -32,10 +33,19 @@ Discover → Examine → Trace → Explain → Review → Respond → Prove
 | Path | Contents |
 | --- | --- |
 | `frontend/` | Next.js + TypeScript application (The Privacy Laboratory UI) |
-| `backend/` | Python services (API, Lambda handlers, domain logic) |
+| `backend/` | TypeScript Lambda backend (handlers, services, security, AI, events, data) |
 | `infra/` | AWS SAM / CloudFormation templates, Cedar policies, Amplify Hosting config |
 | `scripts/` | Synthetic data generator and tooling |
 | `docs/` | Architecture, threat model, API spec, reports |
+
+## Local development
+
+```bash
+make install        # npm ci for backend and frontend
+make backend-dev    # API on :8787 — synthetic fixtures, same code path as the Lambda handler
+make frontend-dev   # Next.js on :3000
+make check          # typecheck, unit tests and Playwright e2e (desktop + mobile)
+```
 
 ## Build status
 

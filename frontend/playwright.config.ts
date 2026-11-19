@@ -17,12 +17,9 @@ export default defineConfig({
   ],
   webServer: [
     {
-      // Backend in explicitly synthetic mode with demo identities (never used against AWS).
-      // E2E_BACKEND=ts runs the TypeScript Lambda backend through its local API Gateway adapter.
-      command:
-        process.env.E2E_BACKEND === "ts"
-          ? "cd ../backend-ts && PORT=8787 npm run start:local"
-          : "DATA_MODE=synthetic AUTH_MODE=demo ../backend/.venv/bin/uvicorn careshield.api.main:app --app-dir ../backend --port 8787",
+      // TypeScript Lambda backend via its local API Gateway adapter, in explicitly synthetic
+      // mode with demo identities (never used against AWS).
+      command: "cd ../backend && PORT=8787 npm run start:local",
       url: "http://127.0.0.1:8787/api/health",
       reuseExistingServer: !process.env.CI,
       timeout: 60_000,
