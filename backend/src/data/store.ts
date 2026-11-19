@@ -7,6 +7,7 @@
  */
 import { z } from "zod";
 import fixturesJson from "./fixtures.json";
+import { fixtureReferral } from "../referrals/seed";
 import {
   Annotation,
   AuditEvent,
@@ -164,6 +165,8 @@ export class InMemoryStore implements Store {
     load(s.decisions, f.decisions);
     load(s.reviews, f.reviews);
     for (const [k, v] of Object.entries(f.previews)) s.previewMap.set(k, v);
+    const ref = fixtureReferral();
+    s.blobs.items.set(ref.id, ref);
     return s;
   }
 

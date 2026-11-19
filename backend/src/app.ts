@@ -7,6 +7,8 @@ import { dispatch, Router, type AppDeps } from "./http/router";
 import { Authoriser } from "./security/authz";
 import { buildAdapters, syntheticAdapters, type Adapters } from "./services/adapters";
 import { registerAI } from "./services/api/ai";
+import { registerAudit } from "./services/api/audit";
+import { registerReferrals } from "./services/api/referrals";
 import { registerCore } from "./services/api/core";
 import { registerDiscovery } from "./services/api/discovery";
 import { registerDocuments } from "./services/api/documents";
@@ -26,6 +28,8 @@ export function buildRouter(): Router {
   registerEvidence(r);
   registerThreats(r);
   registerAI(r);
+  registerReferrals(r);
+  registerAudit(r);
   return r;
 }
 

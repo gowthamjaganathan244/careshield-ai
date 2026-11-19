@@ -20,6 +20,7 @@ import {
   GetObjectCommand,
   GetPublicAccessBlockCommand,
   HeadObjectCommand,
+  PutObjectCommand,
   S3Client,
 } from "@aws-sdk/client-s3";
 import { createPresignedPost } from "@aws-sdk/s3-presigned-post";
@@ -58,6 +59,7 @@ export interface Storage {
   uploadTarget(key: string, contentType: string, maxBytes: number, uploadId: string, apiBase: string): Promise<UploadTarget>;
   head(key: string): Promise<ObjectInfo | null>;
   read(key: string, bytes: number): Promise<Uint8Array>;
+  putObject(key: string, body: Uint8Array, contentType: string): Promise<{ sse_algorithm: string | null; kms_key_id: string | null }>;
   posture(bucket: string): Promise<PostureCheck[]>;
 }
 
@@ -153,6 +155,16 @@ export class S3Storage implements Storage {
     return (await r.Body?.transformToByteArray()) ?? new Uint8Array();
   }
 
+  async putObject(key: string, body: Uint8Array, contentType: string) {
+    const r = await this.s3.send(
+      new PutObjectCommand({
+        Bucket: this.bucket, Key: key, Body: body, ContentType: contentType, ServerSideEncryption: "aws:kms",
+        ...(this.settings.kmsKeyArn ? { SSEKMSKeyId: this.settings.kmsKeyArn } : {}), BucketKeyEnabled: true,
+      }),
+    );
+    return { sse_algorithm: r.ServerSideEncryption ?? null, kms_key_id: r.SSEKMSKeyId ?? null };
+  }
+
   posture(bucket: string) {
     return s3Posture(this.s3, bucket);
   }
@@ -169,6 +181,10 @@ export class LocalIntake implements Storage {
   }
   put(key: string, body: Uint8Array, contentType: string) {
     this.objects.set(key, { body, contentType });
+  }
+  async putObject(key: string, body: Uint8Array, contentType: string) {
+    this.put(key, body, contentType);
+    return { sse_algorithm: null, kms_key_id: null };
   }
   async head(key: string): Promise<ObjectInfo | null> {
     const o = this.objects.get(key);
