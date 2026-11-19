@@ -1,14 +1,15 @@
-# CareShield AI — developer commands
-.PHONY: backend-install backend-dev backend-test frontend-dev frontend-test check
+# CareShield AI — developer commands (Node.js 22 + TypeScript)
+.PHONY: install backend-dev backend-test frontend-dev frontend-test e2e check
 
-backend-install:
-	cd backend && python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
+install:
+	cd backend && npm ci
+	cd frontend && npm ci
 
-backend-dev:  ## API on :8787 with synthetic fixtures + demo identities
-	cd backend && DATA_MODE=synthetic AUTH_MODE=demo .venv/bin/uvicorn careshield.api.main:app --port 8787 --reload
+backend-dev:  ## Local API on :8787 (synthetic fixtures + demo identities; same code path as Lambda)
+	cd backend && npm run dev
 
 backend-test:
-	cd backend && .venv/bin/ruff check . && .venv/bin/mypy careshield && .venv/bin/pytest
+	cd backend && npm run typecheck && npm test
 
 frontend-dev:
 	cd frontend && npm run dev
@@ -16,4 +17,7 @@ frontend-dev:
 frontend-test:
 	cd frontend && npm run typecheck && npm run lint && npm test
 
-check: backend-test frontend-test
+e2e:
+	cd frontend && npm run e2e
+
+check: backend-test frontend-test e2e

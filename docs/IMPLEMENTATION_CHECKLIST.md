@@ -4,7 +4,7 @@ Status legend: ✅ implemented & tested · 🟡 implemented, not yet verified ag
 
 Environment at project start (2026-11-19): no AWS CLI / credentials available on the build machine. All AWS integrations are built as typed adapters with an explicitly labelled **synthetic fixture** mode until an AWS account is connected and deployment is approved.
 
-Architecture decision (2026-11-19): AWS-native only — AWS SAM/CloudFormation for IaC, AWS Amplify Hosting for the frontend. Terraform removed from the plan (no Terraform resources were ever created or deployed).
+Architecture decisions (2026-11-19): AWS-native only — AWS SAM/CloudFormation for IaC, AWS Amplify Hosting for the frontend (Terraform removed; no Terraform resources were ever created). Backend is Node.js 22 + TypeScript on AWS Lambda with AWS SDK v3 and Zod (Python/FastAPI prototype removed after verified parity).
 
 ## Phase 1 — Repository and application foundation
 - ✅ Repository, git identity, GitHub remote
@@ -17,7 +17,7 @@ Architecture decision (2026-11-19): AWS-native only — AWS SAM/CloudFormation f
 - ✅ Page 04 Threat Intelligence — searchable/filterable/sortable GuardDuty + Security Hub queue, finding details with triage, Attack Path Explorer (recorded vs inferred edges), verified posture checks (not-evaluated states), admin-only labelled AWS sample findings
 - ⬜ Page 05 AI Security Analyst
 - ⬜ Page 06 Audit & Compliance
-- ✅ Backend scaffold: Pydantic domain models, synthetic fixtures, default-deny authoriser, append-only audit, FastAPI + Mangum, 27 tests (ruff + mypy strict clean)
+- ✅ Backend: TypeScript (strict) AWS Lambda backend — Zod contracts, synthetic fixtures, default-deny authoriser, append-only audit table design, in-memory + DynamoDB stores, API Gateway v2 router (migrated from an initial Python prototype; see docs/MIGRATION.md)
 - ⬜ Synthetic data generator
 
 ## Phase 2 — Security foundation
