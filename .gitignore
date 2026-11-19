@@ -33,3 +33,12 @@ amplify_outputs*.json
 .idea/
 .vscode/*
 !.vscode/extensions.json
+
+# --- Next.js app (repository root) ---
+.vercel
+.pnp
+.pnp.*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*

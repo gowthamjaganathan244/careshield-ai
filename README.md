@@ -32,7 +32,7 @@ Discover → Examine → Trace → Explain → Review → Respond → Prove
 
 | Path | Contents |
 | --- | --- |
-| `frontend/` | Next.js + TypeScript application (The Privacy Laboratory UI) |
+| `src/`, `e2e/` (root) | Next.js + TypeScript application (The Privacy Laboratory UI) and Playwright tests |
 | `backend/` | TypeScript Lambda backend (handlers, services, security, AI, events, data) |
 | `infra/` | AWS SAM / CloudFormation templates, Cedar policies, Amplify Hosting config |
 | `scripts/` | Synthetic data generator and tooling |
@@ -40,11 +40,17 @@ Discover → Examine → Trace → Explain → Review → Respond → Prove
 
 ## Local development
 
+From the repository root:
+
 ```bash
-make install        # npm ci for backend and frontend
-make backend-dev    # API on :8787 — synthetic fixtures, same code path as the Lambda handler
-make frontend-dev   # Next.js on :3000
-make check          # typecheck, unit tests and Playwright e2e (desktop + mobile)
+npm install               # frontend dependencies (root Next.js app)
+npm run backend:install   # backend dependencies (backend/)
+npm run backend:dev       # API on :8787 — synthetic fixtures, same code path as the Lambda handler
+npm run dev               # Next.js on :3000
+npm run build             # production build
+npm test                  # frontend unit tests;  npm run backend:test for the backend
+npm run e2e               # Playwright e2e (desktop + mobile; starts the local API automatically)
+npm run check             # everything above
 ```
 
 ## Build status

@@ -19,7 +19,8 @@ export default defineConfig({
     {
       // TypeScript Lambda backend via its local API Gateway adapter, in explicitly synthetic
       // mode with demo identities (never used against AWS).
-      command: "cd ../backend && PORT=8787 npm run start:local",
+      command: "npm run start:local --prefix backend",
+      env: { PORT: "8787" },
       url: "http://127.0.0.1:8787/api/health",
       reuseExistingServer: !process.env.CI,
       timeout: 60_000,
