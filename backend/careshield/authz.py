@@ -1,7 +1,7 @@
 """Default-deny authorisation.
 
 The local policy engine mirrors the Cedar policies in
-``infra/terraform/modules/authz/policies``. In AWS mode the same decision can
+``infra/policies/*.cedar`` (deployed to Amazon Verified Permissions via SAM). In AWS mode the same decision can
 be delegated to Amazon Verified Permissions; either way, *current* referral
 grant state is read from the store on every request — never from a token.
 

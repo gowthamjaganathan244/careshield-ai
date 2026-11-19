@@ -16,13 +16,24 @@ Discover → Examine → Trace → Explain → Review → Respond → Prove
 - **AI Security Analyst** — Amazon Bedrock (Converse API + Guardrails) answering only from authorised, redacted evidence.
 - **Audit & Compliance** — audit trail, a synthetic Consent & Secure Referral workflow, and evidence-oriented Australian Privacy Principle mappings.
 
+## AWS-native architecture
+
+- **Infrastructure as Code:** AWS SAM (CloudFormation) — no third-party IaC
+- **Frontend hosting:** AWS Amplify Hosting (Next.js)
+- **Backend:** Amazon API Gateway (HTTP API, Cognito JWT authorizer) → AWS Lambda (Python)
+- **Data:** Amazon S3 (private, SSE-KMS), AWS KMS, Amazon DynamoDB
+- **Identity & authorisation:** Amazon Cognito, Amazon Verified Permissions (Cedar)
+- **Security services:** Amazon Macie, Amazon GuardDuty, AWS Security Hub CSPM, AWS CloudTrail, Amazon EventBridge
+- **Generative AI:** Amazon Bedrock (Converse API) + Bedrock Guardrails
+- **Monitoring:** Amazon CloudWatch, AWS X-Ray, AWS Budgets
+
 ## Repository layout
 
 | Path | Contents |
 | --- | --- |
 | `frontend/` | Next.js + TypeScript application (The Privacy Laboratory UI) |
 | `backend/` | Python services (API, Lambda handlers, domain logic) |
-| `infra/terraform/` | Terraform modules for AWS resources |
+| `infra/` | AWS SAM / CloudFormation templates, Cedar policies, Amplify Hosting config |
 | `scripts/` | Synthetic data generator and tooling |
 | `docs/` | Architecture, threat model, API spec, reports |
 

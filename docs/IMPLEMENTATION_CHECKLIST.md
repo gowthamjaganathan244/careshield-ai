@@ -4,6 +4,8 @@ Status legend: ✅ implemented & tested · 🟡 implemented, not yet verified ag
 
 Environment at project start (2026-11-19): no AWS CLI / credentials available on the build machine. All AWS integrations are built as typed adapters with an explicitly labelled **synthetic fixture** mode until an AWS account is connected and deployment is approved.
 
+Architecture decision (2026-11-19): AWS-native only — AWS SAM/CloudFormation for IaC, AWS Amplify Hosting for the frontend. Terraform removed from the plan (no Terraform resources were ever created or deployed).
+
 ## Phase 1 — Repository and application foundation
 - ✅ Repository, git identity, GitHub remote
 - ✅ Frontend scaffold (Next.js 16.4, TS strict, Tailwind 4, Vitest, Playwright desktop+mobile, security headers)
@@ -19,7 +21,8 @@ Environment at project start (2026-11-19): no AWS CLI / credentials available on
 - ⬜ Synthetic data generator
 
 ## Phase 2 — Security foundation
-- ⬜ Terraform: KMS, S3, DynamoDB, Cognito, API Gateway, Lambda
+- ⬜ AWS SAM/CloudFormation: KMS, S3, DynamoDB, Cognito, API Gateway, Lambda
+- ⬜ AWS Amplify Hosting for the Next.js frontend
 - ⬜ Secure upload (presigned, scoped) + authorised document access
 - ⛔ Real AWS verification (needs account + approval)
 

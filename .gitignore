@@ -32,16 +32,15 @@ htmlcov/
 dist/
 build/
 
-# --- Terraform ---
-.terraform/
-*.tfstate
-*.tfstate.*
-*.tfvars
-!*.tfvars.example
-crash.log
-.terraform.lock.hcl.bak
-tfplan*
+# --- AWS SAM / CloudFormation ---
+.aws-sam/
+samconfig.local.toml
+packaged*.yaml
 lambda_build/
+
+# --- AWS Amplify ---
+amplify/#current-cloud-backend
+amplify_outputs*.json
 
 # --- OS / editor ---
 .DS_Store
