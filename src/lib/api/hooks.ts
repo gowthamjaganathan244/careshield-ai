@@ -4,6 +4,10 @@ import { useQuery } from "@tanstack/react-query";
 import { z } from "zod";
 import { apiRequest } from "./client";
 import {
+  AnalysisRecord,
+  LabCatalogue,
+  LabRun,
+  ToolsInfo,
   Posture,
   ThreatDetail,
   AccessEvidence,
@@ -172,3 +176,18 @@ export const useAttackPath = (id: string | null) =>
 
 export const usePosture = () =>
   useQuery({ queryKey: ["posture"], queryFn: ({ signal }) => apiRequest("/api/posture", Posture, { signal }) });
+
+export const useAnalyses = (caseId: string | null) =>
+  useQuery({
+    queryKey: ["ai", "analyses", caseId ?? ""],
+    enabled: Boolean(caseId),
+    queryFn: ({ signal }) => apiRequest(`/api/ai/analyses?case_id=${encodeURIComponent(caseId!)}`, z.array(AnalysisRecord), { signal }),
+  });
+
+export const useAITools = () => useQuery({ queryKey: ["ai", "tools"], queryFn: ({ signal }) => apiRequest("/api/ai/tools", ToolsInfo, { signal }) });
+
+export const useLabCatalogue = () =>
+  useQuery({ queryKey: ["ai", "lab", "catalogue"], queryFn: ({ signal }) => apiRequest("/api/ai/security-lab/catalogue", LabCatalogue, { signal }) });
+
+export const useLabRuns = () =>
+  useQuery({ queryKey: ["ai", "lab", "runs"], queryFn: ({ signal }) => apiRequest("/api/ai/security-lab/runs", z.array(LabRun), { signal }) });

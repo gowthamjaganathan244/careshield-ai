@@ -457,3 +457,91 @@ export type ThreatDetail = z.infer<typeof ThreatDetail>;
 
 export const Posture = z.object({ checks: z.array(PostureCheck), note: z.string() });
 export const SampleResult = z.object({ detector_id: z.string(), finding_types: z.array(z.string()), note: z.string() });
+
+export const AIResponse = z.object({
+  outcome: z.enum(["grounded", "insufficient_evidence"]),
+  incident_summary: z.string(),
+  verified_observations: z.array(z.object({ statement: z.string(), evidence_ids: z.array(z.string()) })),
+  potential_risks: z.array(z.string()),
+  unknowns: z.array(z.string()),
+  recommended_actions: z.array(z.object({ action: z.string(), requires_human_approval: z.boolean() })),
+  supporting_evidence_ids: z.array(z.string()),
+  human_review_required: z.boolean(),
+});
+export type AIResponse = z.infer<typeof AIResponse>;
+
+export const AnalysisRecord = z.object({
+  id: z.string(),
+  case_id: z.string(),
+  question_redacted: z.string(),
+  engine: z.string(),
+  status: z.enum(["completed", "insufficient_evidence", "blocked_by_guardrail", "failed_validation", "unavailable"]),
+  response: AIResponse.nullable(),
+  evidence_ids: z.array(z.string()),
+  tools: z.array(z.object({ name: z.string(), allowed: z.boolean(), reason: z.string() })),
+  validation: z.object({ ok: z.boolean(), errors: z.array(z.string()), redactions: z.number(), blocked_claims: z.array(z.string()) }).nullable(),
+  safeguards: z.object({
+    redactions: z.record(z.string(), z.number()),
+    injection_signals: z.array(z.string()),
+    withheld_evidence: z.number(),
+    guardrail_action: z.string().nullable(),
+    system_prompt_sha256: z.string(),
+  }),
+  input_tokens: z.number().nullable(),
+  output_tokens: z.number().nullable(),
+  created_at: z.string(),
+  created_by: z.string(),
+  human_review: z.object({ status: z.enum(["pending", "approved", "rejected"]), reviewer_id: z.string().nullable(), note: z.string().nullable(), at: z.string().nullable() }),
+  provenance: Provenance,
+});
+export type AnalysisRecord = z.infer<typeof AnalysisRecord>;
+
+export const EvidenceItem = z.object({ id: z.string(), kind: z.string(), summary: z.string(), provenance: z.string() });
+export const ContextPreview = z.object({
+  case_id: z.string(),
+  items: z.array(EvidenceItem),
+  withheld: z.number(),
+  redactions: z.record(z.string(), z.number()),
+  injection_signals: z.array(z.string()),
+  question_redacted: z.string(),
+  question_injection_signals: z.array(z.string()),
+  system_prompt_sha256: z.string(),
+});
+export type ContextPreview = z.infer<typeof ContextPreview>;
+
+export const ToolsInfo = z.object({
+  read_only_tools: z.array(z.object({ name: z.string(), description: z.string(), permission: z.string() })),
+  human_approval_only: z.array(z.string()),
+  model: z.string(),
+  model_live: z.boolean(),
+  guardrail_configured: z.boolean(),
+  system_prompt_sha256: z.string(),
+});
+export type ToolsInfo = z.infer<typeof ToolsInfo>;
+
+export const LabTestStatus = z.enum(["passed", "failed", "not_run", "blocked"]);
+export type LabTestStatus = z.infer<typeof LabTestStatus>;
+export const LabResult = z.object({
+  id: z.string(),
+  name: z.string(),
+  category: z.string(),
+  status: LabTestStatus,
+  engine: z.string(),
+  started_at: z.string(),
+  duration_ms: z.number(),
+  assertions: z.array(z.object({ description: z.string(), passed: z.boolean(), detail: z.string() })),
+  evidence: z.record(z.string(), z.union([z.string(), z.number(), z.boolean()])),
+  reason: z.string().optional(),
+});
+export type LabResult = z.infer<typeof LabResult>;
+export const LabRun = z.object({
+  id: z.string(),
+  engine: z.enum(["adversarial_double", "bedrock"]),
+  started_at: z.string(),
+  finished_at: z.string(),
+  triggered_by: z.string(),
+  results: z.array(LabResult),
+  summary: z.object({ passed: z.number(), failed: z.number(), not_run: z.number(), blocked: z.number() }),
+});
+export type LabRun = z.infer<typeof LabRun>;
+export const LabCatalogue = z.object({ tests: z.array(z.object({ id: z.string(), name: z.string(), category: z.string() })), bedrock_available: z.boolean() });
