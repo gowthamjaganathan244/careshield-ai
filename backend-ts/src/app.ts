@@ -6,6 +6,7 @@ import { dispatch, Router, type AppDeps } from "./http/router";
 import { Authoriser } from "./security/authz";
 import { buildAdapters, syntheticAdapters, type Adapters } from "./services/adapters";
 import { registerCore } from "./services/api/core";
+import { registerDiscovery } from "./services/api/discovery";
 import { registerDocuments } from "./services/api/documents";
 import { registerGraph } from "./services/api/graph";
 import { registerInvestigations } from "./services/api/investigations";
@@ -17,6 +18,7 @@ export function buildRouter(): Router {
   registerDocuments(r);
   registerInvestigations(r);
   registerGraph(r);
+  registerDiscovery(r);
   return r;
 }
 
