@@ -1,5 +1,5 @@
 {
-  "name": "careshield-frontend",
+  "name": "careshield-ai",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -10,7 +10,12 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "e2e": "next build && playwright test"
+    "e2e": "next build && playwright test",
+    "backend:install": "npm ci --prefix backend",
+    "backend:dev": "npm run dev --prefix backend",
+    "backend:test": "npm run typecheck --prefix backend && npm test --prefix backend",
+    "dev:all": "npm run backend:dev & npm run dev",
+    "check": "npm run typecheck && npm run lint && npm test && npm run backend:test && npm run e2e"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.108.0",
@@ -42,5 +47,7 @@
     "typescript": "^5",
     "vite-tsconfig-paths": "^6.1.1",
     "vitest": "^5.1.1"
-  }
+  },
+  "description": "CareShield AI — The Privacy Laboratory (Next.js frontend at repo root; AWS Lambda TypeScript backend in backend/). Synthetic data only.",
+  "author": "Gowtham Jaganathan"
 }

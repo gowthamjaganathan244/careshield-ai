@@ -8,6 +8,7 @@ Architecture decisions (2026-11-19): AWS-native only — AWS SAM/CloudFormation 
 
 ## Phase 1 — Repository and application foundation
 - ✅ Repository, git identity, GitHub remote
+- ✅ Root-level Next.js app (`npm install` / `npm run dev` / `npm run build` from the repo root); backend in `backend/`, infrastructure in `infra/`; Amplify build spec (`amplify.yml`)
 - ✅ Frontend scaffold (Next.js 16.4, TS strict, Tailwind 4, Vitest, Playwright desktop+mobile, security headers)
 - ✅ Design system tokens (Privacy Laboratory palette, AA-safe text variants, reduced-motion)
 - ✅ AppShell, FloatingNavigation (rail + mobile dock), GlobalSearch (⌘K combobox), EnvironmentStatus, demo IdentitySwitcher, Zod-validated API client, TanStack Query; axe WCAG 2.2 AA check passes
