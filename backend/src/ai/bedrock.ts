@@ -76,7 +76,8 @@ export class BedrockModel implements Model {
             ? { guardrailConfig: { guardrailIdentifier: s.bedrockGuardrailId, guardrailVersion: s.bedrockGuardrailVersion ?? "DRAFT", trace: "enabled" } }
             : {}),
         }),
-        { abortSignal: AbortSignal.timeout(45_000) },
+        // 25 s: below the 30 s API Gateway HTTP API integration limit.
+        { abortSignal: AbortSignal.timeout(25_000) },
       );
       return {
         content: r.output?.message?.content ?? [],

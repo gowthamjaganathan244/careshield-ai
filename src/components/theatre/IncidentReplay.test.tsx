@@ -51,4 +51,10 @@ describe("IncidentReplay", () => {
     expect(missingStages(timeline.events)).toContain("AI analysis generated");
     expect(screen.getByText(/Not recorded for this case/)).toHaveTextContent("Access evaluated");
   });
+
+  it("checks referral lifecycle stages for referral scenarios", () => {
+    const m = missingStages(timeline.events, "consent_secure_referral");
+    expect(m).toEqual(expect.arrayContaining(["Access granted", "Access withdrawn", "Subsequent access denied", "AI investigation"]));
+    expect(new Set(m).size).toBe(m.length);
+  });
 });

@@ -51,3 +51,10 @@ test("no horizontal page overflow", async ({ page }) => {
   const [scroll, inner] = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
   expect(scroll).toBeLessThanOrEqual(inner);
 });
+
+test("settings shows identity and honest integration status", async ({ page }) => {
+  await page.goto("/settings");
+  await expect(page.getByRole("region", { name: "Identity" })).toContainText("Security Analyst");
+  await expect(page.getByRole("region", { name: "AWS integrations" })).toContainText("Amazon Bedrock");
+  await expect(page.getByRole("region", { name: "AWS integrations" })).toContainText("not evaluated");
+});

@@ -20,25 +20,40 @@ export const EXPECTED_STAGES: { type: string; label: string }[] = [
   { type: "review.note_added", label: "Administrator review" },
 ];
 
-export function missingStages(events: SecurityEvent[]): string[] {
+/** Referral-scenario stages (Consent & Secure Referral). */
+export const REFERRAL_STAGES: { type: string; label: string }[] = [
+  { type: "referral.created", label: "Referral created" },
+  { type: "access.granted", label: "Access granted" },
+  { type: "access.evaluated", label: "Authorised access" },
+  { type: "access.withdrawn", label: "Access withdrawn" },
+  { type: "access.denied", label: "Subsequent access denied" },
+  { type: "ai.analysis_generated", label: "AI investigation" },
+  { type: "review.note_added", label: "Administrator review" },
+];
+
+export function missingStages(events: SecurityEvent[], scenario?: string | null): string[] {
   const seen = new Set(events.map((e) => e.type));
-  return EXPECTED_STAGES.filter((s) => !seen.has(s.type)).map((s) => s.label);
+  const stages = scenario === "consent_secure_referral" ? [...EXPECTED_STAGES.slice(0, 5), ...REFERRAL_STAGES] : EXPECTED_STAGES;
+  const unique = stages.filter((s, i) => stages.findIndex((x) => x.type === s.type) === i);
+  return unique.filter((s) => !seen.has(s.type)).map((s) => s.label);
 }
 
 export function IncidentReplay({
   timeline,
   index,
   onIndexChange,
+  scenario,
 }: {
   timeline: Timeline;
   index: number;
   onIndexChange: (i: number) => void;
+  scenario?: string | null;
 }) {
   const events = timeline.events;
   const [playing, setPlaying] = useState(false);
   const last = events.length - 1;
   const current = events[Math.min(index, last)];
-  const missing = useMemo(() => missingStages(events), [events]);
+  const missing = useMemo(() => missingStages(events, scenario), [events, scenario]);
 
   // Playback stops automatically at the last recorded event.
   const isPlaying = playing && index < last;
