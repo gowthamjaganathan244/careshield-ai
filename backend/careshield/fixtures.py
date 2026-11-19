@@ -672,6 +672,7 @@ DECISIONS = [
         grant_id="grant-142-specialist",
         evaluated_at=t(40),
         correlation_id=C142,
+        provenance=FX,
     ),
 ]
 

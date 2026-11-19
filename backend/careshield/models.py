@@ -354,6 +354,7 @@ class AuthorisationDecision(Model):
     evaluated_at: datetime
     correlation_id: str
     engine: Literal["local_policy", "verified_permissions"] = "local_policy"
+    provenance: Provenance = Provenance.APPLICATION
 
 
 # --------------------------------------------------------------------------- AI & review

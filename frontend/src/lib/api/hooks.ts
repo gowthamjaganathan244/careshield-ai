@@ -6,8 +6,9 @@ import { apiRequest } from "./client";
 import {
   Annotation,
   EnvironmentStatus,
-  Investigation,
+  Graph,
   InvestigationDetail,
+  InvestigationSummary,
   Me,
   SecurityEvent,
   SecurityFinding,
@@ -27,6 +28,7 @@ export const queryKeys = {
   investigation: (id: string) => ["investigations", id] as const,
   timeline: (id: string) => ["investigations", id, "timeline"] as const,
   events: ["events"] as const,
+  overviewGraph: ["graph", "overview"] as const,
 };
 
 export const useMe = () => useQuery({ queryKey: queryKeys.me, queryFn: ({ signal }) => apiRequest("/api/me", Me, { signal }) });
@@ -60,7 +62,7 @@ export const useDocumentAnnotations = (id: string | null | undefined) =>
 export const useInvestigations = () =>
   useQuery({
     queryKey: queryKeys.investigations,
-    queryFn: ({ signal }) => apiRequest("/api/investigations?limit=100", pageOf(Investigation), { signal }),
+    queryFn: ({ signal }) => apiRequest("/api/investigations?limit=100", pageOf(InvestigationSummary), { signal }),
   });
 
 export const useInvestigation = (id: string) =>
@@ -79,4 +81,10 @@ export const useRecentEvents = () =>
   useQuery({
     queryKey: queryKeys.events,
     queryFn: ({ signal }) => apiRequest("/api/events?limit=8", pageOf(SecurityEvent), { signal }),
+  });
+
+export const useOverviewGraph = () =>
+  useQuery({
+    queryKey: queryKeys.overviewGraph,
+    queryFn: ({ signal }) => apiRequest("/api/graph/overview", Graph, { signal }),
   });

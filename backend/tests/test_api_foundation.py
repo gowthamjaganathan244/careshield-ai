@@ -112,3 +112,25 @@ def test_clinician_cannot_open_security_case(client: TestClient, as_user: H) -> 
 def test_unknown_route_returns_safe_error(client: TestClient) -> None:
     res = client.get("/api/does-not-exist")
     assert res.status_code == 404 and "Traceback" not in res.text
+
+
+def test_case_list_includes_owner_and_specimen(client: TestClient, as_user: H) -> None:
+    items = client.get("/api/investigations", headers=as_user("u-analyst")).json()["items"]
+    flagship = next(i for i in items if i["investigation"]["id"] == "CS-2026-0142")
+    assert flagship["owner_name"].startswith("Jordan Hale") and flagship["specimen_filename"] == "Referral_Letter.pdf"
+
+
+def test_overview_graph_is_grounded(client: TestClient, as_user: H, store: InMemoryStore) -> None:
+    g = client.get("/api/graph/overview", headers=as_user("u-analyst")).json()
+    ids = {n["id"] for n in g["nodes"]}
+    # Every edge endpoint is a real node, and every edge is backed by a record.
+    assert all(e["source"] in ids and e["target"] in ids for e in g["edges"])
+    assert {e["basis"] for e in g["edges"]} == {"recorded"}
+    assert {"spc-referral-letter", "fnd-macie-0142", "CS-2026-0142", "grant-142-specialist"} <= ids
+    # Nodes for findings/cases only come from stored records.
+    finding_nodes = {n["id"] for n in g["nodes"] if n["kind"].endswith("_finding")}
+    assert finding_nodes <= set(store.findings)
+
+
+def test_graph_requires_security_role(client: TestClient, as_user: H) -> None:
+    assert client.get("/api/graph/overview", headers=as_user("u-specialist")).status_code == 403

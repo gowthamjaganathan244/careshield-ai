@@ -45,7 +45,7 @@ export function GlobalSearch() {
           href: d.investigation_id ? `/investigations/${d.investigation_id}` : `/discovery?specimen=${s.id}`,
         });
     }
-    for (const c of cases.data?.items ?? []) {
+    for (const { investigation: c } of cases.data?.items ?? []) {
       if ([c.id, c.title].some((v) => v.toLowerCase().includes(q)))
         r.push({ id: c.id, kind: "Investigation", title: c.id, subtitle: c.title, href: `/investigations/${c.id}` });
     }

@@ -11,7 +11,7 @@ Architecture decision (2026-11-19): AWS-native only — AWS SAM/CloudFormation f
 - ✅ Frontend scaffold (Next.js 16.4, TS strict, Tailwind 4, Vitest, Playwright desktop+mobile, security headers)
 - ✅ Design system tokens (Privacy Laboratory palette, AA-safe text variants, reduced-motion)
 - ✅ AppShell, FloatingNavigation (rail + mobile dock), GlobalSearch (⌘K combobox), EnvironmentStatus, demo IdentitySwitcher, Zod-validated API client, TanStack Query; axe WCAG 2.2 AA check passes
-- ⬜ Page 01 Laboratory Overview
+- ✅ Page 01 Laboratory Overview — environment facts (no false "protected" claims), Specimen Theatre carousel, grounded Privacy Risk Map (React Flow, lazy), active investigations, recent events, Consent & Secure Referral shortcut
 - ⬜ Page 02 Privacy Discovery
 - ⬜ Page 03 Specimen Investigation (Evidence Theatre)
 - ⬜ Page 04 Threat Intelligence

@@ -28,6 +28,12 @@ class InvestigationDetail(BaseModel):
     owner_name: str
 
 
+class InvestigationSummary(BaseModel):
+    investigation: Investigation
+    owner_name: str
+    specimen_filename: str | None
+
+
 class Timeline(BaseModel):
     case_id: str
     events: list[SecurityEvent]
@@ -43,18 +49,25 @@ def get_case(ctx: Ctx, case_id: str, action: str = "case:read") -> Investigation
     return inv
 
 
-@router.get("", response_model=Page[Investigation])
+@router.get("", response_model=Page[InvestigationSummary])
 def list_cases(
     ctx: Ctx, limit: Limit = 50, cursor: Cursor = None, state: InvestigationState | None = None
-) -> Page[Investigation]:
+) -> Page[InvestigationSummary]:
     ctx.require_org_action("case:read")
+    s = ctx.store
     items = [
-        i
-        for i in ctx.store.investigations.values()
-        if i.org_id == ctx.principal.org_id and (state is None or i.state == state)
+        i for i in s.investigations.values() if i.org_id == ctx.principal.org_id and (state is None or i.state == state)
     ]
     items.sort(key=lambda i: i.last_activity_at, reverse=True)
-    return paginate(items, limit, cursor)
+    summaries = [
+        InvestigationSummary(
+            investigation=i,
+            owner_name=s.users[i.owner_id].display_name if i.owner_id in s.users else i.owner_id,
+            specimen_filename=s.specimens[i.specimen_id].filename if i.specimen_id in s.specimens else None,
+        )
+        for i in items
+    ]
+    return paginate(summaries, limit, cursor)
 
 
 @router.get("/{case_id}", response_model=InvestigationDetail)

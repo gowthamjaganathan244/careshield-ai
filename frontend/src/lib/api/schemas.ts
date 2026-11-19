@@ -227,3 +227,46 @@ export const ApiErrorBody = z.object({
     details: z.array(z.object({ field: z.string(), issue: z.string() })).optional(),
   }),
 });
+
+export const InvestigationSummary = z.object({
+  investigation: Investigation,
+  owner_name: z.string(),
+  specimen_filename: z.string().nullable(),
+});
+export type InvestigationSummary = z.infer<typeof InvestigationSummary>;
+
+export const GraphNodeKind = z.enum([
+  "s3_bucket",
+  "s3_object",
+  "macie_finding",
+  "guardduty_finding",
+  "securityhub_finding",
+  "investigation",
+  "principal",
+  "authorisation_decision",
+  "referral_grant",
+  "kms_key",
+]);
+export type GraphNodeKind = z.infer<typeof GraphNodeKind>;
+
+export const GraphNode = z.object({
+  id: z.string(),
+  kind: GraphNodeKind,
+  label: z.string(),
+  detail: z.string(),
+  provenance: Provenance,
+  href: z.string().nullable(),
+});
+export type GraphNode = z.infer<typeof GraphNode>;
+
+export const GraphEdge = z.object({
+  id: z.string(),
+  source: z.string(),
+  target: z.string(),
+  meaning: z.string(),
+  basis: z.enum(["recorded", "inferred"]),
+});
+export type GraphEdge = z.infer<typeof GraphEdge>;
+
+export const Graph = z.object({ nodes: z.array(GraphNode), edges: z.array(GraphEdge), notes: z.array(z.string()) });
+export type Graph = z.infer<typeof Graph>;

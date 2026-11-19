@@ -39,7 +39,10 @@ test("shell has no serious accessibility violations", async ({ page }) => {
   await page.getByRole("heading", { level: 1 }).waitFor();
   const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
-  expect(serious.map((v) => `${v.id}: ${v.help}`)).toEqual([]);
+  const report = serious.flatMap((v) =>
+    v.nodes.map((n) => `${v.id}: ${n.target.join(" ")} — ${n.failureSummary?.split("\n").slice(-1)[0] ?? ""}`),
+  );
+  expect(report).toEqual([]);
 });
 
 test("no horizontal page overflow", async ({ page }) => {
