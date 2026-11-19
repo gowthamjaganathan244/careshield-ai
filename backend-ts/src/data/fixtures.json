@@ -1,0 +1,1037 @@
+{
+ "_comment": "Deterministic SYNTHETIC fixtures for the Riverside Health Laboratory demonstration environment. Not real people. No raw sensitive values.",
+ "organisations": [
+  {
+   "id": "org-riverside",
+   "name": "Riverside Health Laboratory \u2014 Demonstration Environment",
+   "synthetic": true
+  },
+  {
+   "id": "org-harbourview",
+   "name": "Harbourview Clinic \u2014 Separate Synthetic Tenant",
+   "synthetic": true
+  }
+ ],
+ "users": [
+  {
+   "id": "u-secadmin",
+   "org_id": "org-riverside",
+   "display_name": "Avery Lin (synthetic)",
+   "email": "avery.lin@riverside.example",
+   "roles": [
+    "security_admin"
+   ],
+   "mfa_enrolled": true
+  },
+  {
+   "id": "u-analyst",
+   "org_id": "org-riverside",
+   "display_name": "Jordan Hale (synthetic)",
+   "email": "jordan.hale@riverside.example",
+   "roles": [
+    "security_analyst"
+   ],
+   "mfa_enrolled": true
+  },
+  {
+   "id": "u-clinicadmin",
+   "org_id": "org-riverside",
+   "display_name": "Sam Okafor (synthetic)",
+   "email": "sam.okafor@riverside.example",
+   "roles": [
+    "clinic_admin"
+   ],
+   "mfa_enrolled": false
+  },
+  {
+   "id": "u-gp",
+   "org_id": "org-riverside",
+   "display_name": "Dr Morgan Reyes (synthetic GP)",
+   "email": "m.reyes@riverside.example",
+   "roles": [
+    "referring_clinician"
+   ],
+   "mfa_enrolled": false
+  },
+  {
+   "id": "u-specialist",
+   "org_id": "org-riverside",
+   "display_name": "Dr Riley Tanaka (synthetic specialist)",
+   "email": "r.tanaka@riverside.example",
+   "roles": [
+    "specialist"
+   ],
+   "mfa_enrolled": false
+  },
+  {
+   "id": "u-outsider",
+   "org_id": "org-harbourview",
+   "display_name": "Casey Doyle (other tenant)",
+   "email": "casey.doyle@harbourview.example",
+   "roles": [
+    "security_analyst"
+   ],
+   "mfa_enrolled": false
+  }
+ ],
+ "specimens": [
+  {
+   "id": "spc-patient-record",
+   "org_id": "org-riverside",
+   "filename": "Patient_Record.pdf",
+   "content_type": "application/pdf",
+   "size_bytes": 184320,
+   "pages": 2,
+   "sha256": "synthetic-spc-patient-record",
+   "bucket": "careshield-demo-intake-synthetic",
+   "object_key": "intake/org-riverside/spc-patient-record/Patient_Record.pdf",
+   "kind": "patient_record",
+   "uploaded_by": "u-clinicadmin",
+   "uploaded_at": "2026-11-16T22:00:00.000Z",
+   "classification_status": "classified",
+   "encryption": {
+    "algorithm": "aws:kms",
+    "kms_key_ref": "alias/careshield-demo-data",
+    "bucket_key_enabled": true,
+    "verified": false,
+    "provenance": "synthetic_fixture"
+   },
+   "owner_id": "u-clinicadmin",
+   "provenance": "synthetic_fixture"
+  },
+  {
+   "id": "spc-referral-letter",
+   "org_id": "org-riverside",
+   "filename": "Referral_Letter.pdf",
+   "content_type": "application/pdf",
+   "size_bytes": 96512,
+   "pages": 1,
+   "sha256": "synthetic-spc-referral-letter",
+   "bucket": "careshield-demo-intake-synthetic",
+   "object_key": "intake/org-riverside/spc-referral-letter/Referral_Letter.pdf",
+   "kind": "referral_letter",
+   "uploaded_by": "u-gp",
+   "uploaded_at": "2026-11-17T22:14:03.000Z",
+   "classification_status": "classified",
+   "encryption": {
+    "algorithm": "aws:kms",
+    "kms_key_ref": "alias/careshield-demo-data",
+    "bucket_key_enabled": true,
+    "verified": false,
+    "provenance": "synthetic_fixture"
+   },
+   "owner_id": "u-gp",
+   "provenance": "synthetic_fixture"
+  },
+  {
+   "id": "spc-lab-result",
+   "org_id": "org-riverside",
+   "filename": "Lab_Result.pdf",
+   "content_type": "application/pdf",
+   "size_bytes": 61440,
+   "pages": 1,
+   "sha256": "synthetic-spc-lab-result",
+   "bucket": "careshield-demo-intake-synthetic",
+   "object_key": "intake/org-riverside/spc-lab-result/Lab_Result.pdf",
+   "kind": "lab_result",
+   "uploaded_by": "u-clinicadmin",
+   "uploaded_at": "2026-11-17T10:00:00.000Z",
+   "classification_status": "classified",
+   "encryption": {
+    "algorithm": "aws:kms",
+    "kms_key_ref": "alias/careshield-demo-data",
+    "bucket_key_enabled": true,
+    "verified": false,
+    "provenance": "synthetic_fixture"
+   },
+   "owner_id": "u-clinicadmin",
+   "provenance": "synthetic_fixture"
+  },
+  {
+   "id": "spc-consent-form",
+   "org_id": "org-riverside",
+   "filename": "Consent_Form.pdf",
+   "content_type": "application/pdf",
+   "size_bytes": 48128,
+   "pages": 1,
+   "sha256": "synthetic-spc-consent-form",
+   "bucket": "careshield-demo-intake-synthetic",
+   "object_key": "intake/org-riverside/spc-consent-form/Consent_Form.pdf",
+   "kind": "consent_form",
+   "uploaded_by": "u-clinicadmin",
+   "uploaded_at": "2026-11-17T21:00:00.000Z",
+   "classification_status": "not_scanned",
+   "encryption": {
+    "algorithm": "aws:kms",
+    "kms_key_ref": "alias/careshield-demo-data",
+    "bucket_key_enabled": true,
+    "verified": false,
+    "provenance": "synthetic_fixture"
+   },
+   "owner_id": "u-clinicadmin",
+   "provenance": "synthetic_fixture"
+  },
+  {
+   "id": "spc-scanned-image",
+   "org_id": "org-riverside",
+   "filename": "Scanned_Referral.png",
+   "content_type": "image/png",
+   "size_bytes": 512000,
+   "pages": 1,
+   "sha256": "synthetic-spc-scanned-image",
+   "bucket": "careshield-demo-intake-synthetic",
+   "object_key": "intake/org-riverside/spc-scanned-image/Scanned_Referral.png",
+   "kind": "other",
+   "uploaded_by": "u-gp",
+   "uploaded_at": "2026-11-17T21:30:00.000Z",
+   "classification_status": "unsupported",
+   "encryption": {
+    "algorithm": "aws:kms",
+    "kms_key_ref": "alias/careshield-demo-data",
+    "bucket_key_enabled": true,
+    "verified": false,
+    "provenance": "synthetic_fixture"
+   },
+   "owner_id": "u-gp",
+   "provenance": "synthetic_fixture"
+  }
+ ],
+ "jobs": [
+  {
+   "id": "job-0007",
+   "org_id": "org-riverside",
+   "provider_job_id": null,
+   "name": "Targeted: Referral_Letter.pdf",
+   "status": "complete",
+   "specimen_ids": [
+    "spc-referral-letter"
+   ],
+   "custom_identifier_ids": [
+    "cid-csmed"
+   ],
+   "created_by": "u-analyst",
+   "created_at": "2026-11-17T22:15:10.200Z",
+   "completed_at": "2026-11-17T22:31:30.000Z",
+   "objects_scanned": 1,
+   "objects_unsupported": 0,
+   "status_reason": null,
+   "provenance": "synthetic_fixture"
+  },
+  {
+   "id": "job-0006",
+   "org_id": "org-riverside",
+   "provider_job_id": null,
+   "name": "Targeted: intake batch 11-16",
+   "status": "complete",
+   "specimen_ids": [
+    "spc-patient-record",
+    "spc-lab-result",
+    "spc-scanned-image"
+   ],
+   "custom_identifier_ids": [
+    "cid-csmed"
+   ],
+   "created_by": "u-analyst",
+   "created_at": "2026-11-17T10:20:00.000Z",
+   "completed_at": "2026-11-17T10:48:00.000Z",
+   "objects_scanned": 2,
+   "objects_unsupported": 1,
+   "status_reason": "1 object skipped: image/png is not a Macie-supported format (no OCR).",
+   "provenance": "synthetic_fixture"
+  }
+ ],
+ "findings": [
+  {
+   "id": "fnd-macie-0142",
+   "org_id": "org-riverside",
+   "provider": "macie",
+   "provider_finding_id": "synthetic-macie-7f3a9c0142",
+   "type": "SensitiveData:S3Object/Multiple",
+   "title": "Personal and custom identifiers detected in Referral_Letter.pdf",
+   "description": "The S3 object contains personal information (name, date of birth) and the CSMED custom identifier.",
+   "provider_severity": "high",
+   "triage_priority": "p2",
+   "workflow_status": "new",
+   "resource": {
+    "type": "AWS::S3::Object",
+    "identifier": "careshield-demo-intake-synthetic/intake/org-riverside/spc-referral-letter/Referral_Letter.pdf",
+    "region": "ap-southeast-2"
+   },
+   "specimen_id": "spc-referral-letter",
+   "job_id": "job-0007",
+   "investigation_id": "CS-2026-0142",
+   "detections": [
+    {
+     "type": "NAME",
+     "category": "PERSONAL_INFORMATION",
+     "count": 2,
+     "occurrences": [
+      {
+       "page_number": 1,
+       "line_start": 6,
+       "line_end": 6
+      },
+      {
+       "page_number": 1,
+       "line_start": 21,
+       "line_end": 21
+      }
+     ]
+    },
+    {
+     "type": "DATE_OF_BIRTH",
+     "category": "PERSONAL_INFORMATION",
+     "count": 1,
+     "occurrences": [
+      {
+       "page_number": 1,
+       "line_start": 7,
+       "line_end": 7
+      }
+     ]
+    },
+    {
+     "type": "CUSTOM:CSMED_IDENTIFIER",
+     "category": "CUSTOM",
+     "count": 1,
+     "occurrences": [
+      {
+       "page_number": 1,
+       "line_start": 8,
+       "line_end": 8
+      }
+     ]
+    }
+   ],
+   "first_observed_at": "2026-11-17T22:31:24.000Z",
+   "last_observed_at": "2026-11-17T22:31:24.000Z",
+   "recommended_steps": [
+    "Confirm the object is in the private intake prefix",
+    "Review principals with read access to the object",
+    "Confirm SSE-KMS key policy scope"
+   ],
+   "provenance": "synthetic_fixture"
+  },
+  {
+   "id": "fnd-macie-0138",
+   "org_id": "org-riverside",
+   "provider": "macie",
+   "provider_finding_id": "synthetic-macie-2b81de0138",
+   "type": "SensitiveData:S3Object/Personal",
+   "title": "Personal information detected in Patient_Record.pdf",
+   "description": "The S3 object contains names, dates of birth and addresses.",
+   "provider_severity": "medium",
+   "triage_priority": "p3",
+   "workflow_status": "new",
+   "resource": {
+    "type": "AWS::S3::Object",
+    "identifier": "careshield-demo-intake-synthetic/intake/org-riverside/spc-patient-record/Patient_Record.pdf",
+    "region": "ap-southeast-2"
+   },
+   "specimen_id": "spc-patient-record",
+   "job_id": "job-0006",
+   "investigation_id": "CS-2026-0138",
+   "detections": [
+    {
+     "type": "NAME",
+     "category": "PERSONAL_INFORMATION",
+     "count": 3,
+     "occurrences": [
+      {
+       "page_number": 1,
+       "line_start": 4,
+       "line_end": 4
+      },
+      {
+       "page_number": 2,
+       "line_start": 3,
+       "line_end": 3
+      }
+     ]
+    },
+    {
+     "type": "DATE_OF_BIRTH",
+     "category": "PERSONAL_INFORMATION",
+     "count": 1,
+     "occurrences": [
+      {
+       "page_number": 1,
+       "line_start": 5,
+       "line_end": 5
+      }
+     ]
+    },
+    {
+     "type": "ADDRESS",
+     "category": "PERSONAL_INFORMATION",
+     "count": 1,
+     "occurrences": [
+      {
+       "page_number": 1,
+       "line_start": 6,
+       "line_end": 6
+      }
+     ]
+    }
+   ],
+   "first_observed_at": "2026-11-17T10:45:00.000Z",
+   "last_observed_at": "2026-11-17T10:45:00.000Z",
+   "recommended_steps": [],
+   "provenance": "synthetic_fixture"
+  },
+  {
+   "id": "fnd-macie-0139",
+   "org_id": "org-riverside",
+   "provider": "macie",
+   "provider_finding_id": "synthetic-macie-90ac110139",
+   "type": "SensitiveData:S3Object/CustomIdentifier",
+   "title": "CSMED identifier detected in Lab_Result.pdf",
+   "description": "The S3 object contains one CSMED custom identifier.",
+   "provider_severity": "low",
+   "triage_priority": "p4",
+   "workflow_status": "new",
+   "resource": {
+    "type": "AWS::S3::Object",
+    "identifier": "careshield-demo-intake-synthetic/intake/org-riverside/spc-lab-result/Lab_Result.pdf",
+    "region": "ap-southeast-2"
+   },
+   "specimen_id": "spc-lab-result",
+   "job_id": "job-0006",
+   "investigation_id": null,
+   "detections": [
+    {
+     "type": "CUSTOM:CSMED_IDENTIFIER",
+     "category": "CUSTOM",
+     "count": 1,
+     "occurrences": [
+      {
+       "page_number": 1,
+       "line_start": 3,
+       "line_end": 3
+      }
+     ]
+    }
+   ],
+   "first_observed_at": "2026-11-17T10:46:00.000Z",
+   "last_observed_at": "2026-11-17T10:46:00.000Z",
+   "recommended_steps": [],
+   "provenance": "synthetic_fixture"
+  },
+  {
+   "id": "fnd-gd-0145",
+   "org_id": "org-riverside",
+   "provider": "guardduty",
+   "provider_finding_id": "synthetic-gd-4c0e5a0145",
+   "type": "Policy:S3/BucketBlockPublicAccessDisabled",
+   "title": "[Fixture modelled on a GuardDuty sample] Block Public Access disabled on a bucket",
+   "description": "Fixture modelled on GuardDuty's sample finding format. Not observed in any AWS account.",
+   "provider_severity": "low",
+   "triage_priority": "p3",
+   "workflow_status": "new",
+   "resource": {
+    "type": "AWS::S3::Bucket",
+    "identifier": "careshield-demo-public-test-synthetic",
+    "region": "ap-southeast-2"
+   },
+   "specimen_id": null,
+   "job_id": null,
+   "investigation_id": "CS-2026-0145",
+   "detections": [],
+   "first_observed_at": "2026-11-17T17:00:00.000Z",
+   "last_observed_at": "2026-11-17T20:00:00.000Z",
+   "recommended_steps": [
+    "Verify account-level and bucket-level Block Public Access",
+    "Check CloudTrail for PutPublicAccessBlock / DeletePublicAccessBlock",
+    "Confirm no sensitive objects reside in the bucket"
+   ],
+   "provenance": "synthetic_fixture"
+  },
+  {
+   "id": "fnd-sh-0146",
+   "org_id": "org-riverside",
+   "provider": "security_hub",
+   "provider_finding_id": "synthetic-sh-arn-control-s3.5",
+   "type": "Software and Configuration Checks/S3.5",
+   "title": "[Fixture] S3 buckets should require requests to use SSL",
+   "description": "Fixture modelled on a Security Hub CSPM control finding.",
+   "provider_severity": "medium",
+   "triage_priority": "untriaged",
+   "workflow_status": "notified",
+   "resource": {
+    "type": "AWS::S3::Bucket",
+    "identifier": "careshield-demo-public-test-synthetic",
+    "region": "ap-southeast-2"
+   },
+   "specimen_id": null,
+   "job_id": null,
+   "investigation_id": "CS-2026-0145",
+   "detections": [],
+   "first_observed_at": "2026-11-17T17:10:00.000Z",
+   "last_observed_at": "2026-11-17T20:10:00.000Z",
+   "recommended_steps": [
+    "Add an aws:SecureTransport deny statement to the bucket policy"
+   ],
+   "provenance": "synthetic_fixture"
+  }
+ ],
+ "custom_identifiers": [
+  {
+   "id": "cid-csmed",
+   "org_id": "org-riverside",
+   "name": "CSMED synthetic medical reference",
+   "regex": "\\bCSMED-\\d{6}\\b",
+   "keywords": [
+    "CSMED",
+    "medical reference",
+    "clinic ref"
+   ],
+   "maximum_match_distance": 50,
+   "description": "Synthetic CareShield medical reference (CSMED-######). Format check only \u2014 no checksum semantics; not a real Australian identifier.",
+   "provider_identifier_id": null,
+   "provenance": "synthetic_fixture"
+  }
+ ],
+ "investigations": [
+  {
+   "id": "CS-2026-0142",
+   "org_id": "org-riverside",
+   "title": "Consent & Secure Referral \u2014 sensitive referral letter",
+   "specimen_id": "spc-referral-letter",
+   "finding_ids": [
+    "fnd-macie-0142"
+   ],
+   "finding_source": "macie",
+   "priority": "p2",
+   "owner_id": "u-analyst",
+   "state": "in_review",
+   "created_at": "2026-11-17T22:31:45.000Z",
+   "last_activity_at": "2026-11-17T22:48:00.000Z",
+   "scenario": "consent_secure_referral",
+   "provenance": "synthetic_fixture"
+  },
+  {
+   "id": "CS-2026-0138",
+   "org_id": "org-riverside",
+   "title": "Patient record classified with personal information",
+   "specimen_id": "spc-patient-record",
+   "finding_ids": [
+    "fnd-macie-0138"
+   ],
+   "finding_source": "macie",
+   "priority": "p3",
+   "owner_id": "u-analyst",
+   "state": "triage",
+   "created_at": "2026-11-17T10:46:00.000Z",
+   "last_activity_at": "2026-11-17T12:00:00.000Z",
+   "scenario": null,
+   "provenance": "synthetic_fixture"
+  },
+  {
+   "id": "CS-2026-0145",
+   "org_id": "org-riverside",
+   "title": "Test bucket public-access configuration review",
+   "specimen_id": null,
+   "finding_ids": [
+    "fnd-gd-0145",
+    "fnd-sh-0146"
+   ],
+   "finding_source": "guardduty",
+   "priority": "p3",
+   "owner_id": "u-secadmin",
+   "state": "open",
+   "created_at": "2026-11-17T20:02:00.000Z",
+   "last_activity_at": "2026-11-17T20:20:00.000Z",
+   "scenario": null,
+   "provenance": "synthetic_fixture"
+  }
+ ],
+ "events": [
+  {
+   "id": "evt-142-01",
+   "org_id": "org-riverside",
+   "case_id": "CS-2026-0142",
+   "correlation_id": "corr-142-referral",
+   "type": "document.uploaded",
+   "source": "application",
+   "occurred_at": "2026-11-17T22:14:03.000Z",
+   "ingested_at": "2026-11-17T22:14:03.000Z",
+   "summary": "Referral_Letter.pdf uploaded to private intake prefix",
+   "actor": "u-gp",
+   "resource": "spc-referral-letter",
+   "evidence_ids": [
+    "EV-142-SPC"
+   ],
+   "provenance": "synthetic_fixture"
+  },
+  {
+   "id": "evt-142-02",
+   "org_id": "org-riverside",
+   "case_id": "CS-2026-0142",
+   "correlation_id": "corr-142-referral",
+   "type": "classification.requested",
+   "source": "application",
+   "occurred_at": "2026-11-17T22:15:10.200Z",
+   "ingested_at": "2026-11-17T22:15:10.200Z",
+   "summary": "Targeted classification job requested",
+   "actor": "u-analyst",
+   "resource": "job-0007",
+   "evidence_ids": [],
+   "provenance": "synthetic_fixture"
+  },
+  {
+   "id": "evt-142-03",
+   "org_id": "org-riverside",
+   "case_id": "CS-2026-0142",
+   "correlation_id": "corr-142-referral",
+   "type": "classification_job.started",
+   "source": "macie",
+   "occurred_at": "2026-11-17T22:15:12.000Z",
+   "ingested_at": "2026-11-17T22:15:24.000Z",
+   "summary": "Macie classification job started",
+   "actor": null,
+   "resource": "job-0007",
+   "evidence_ids": [],
+   "provenance": "synthetic_fixture"
+  },
+  {
+   "id": "evt-142-04",
+   "org_id": "org-riverside",
+   "case_id": "CS-2026-0142",
+   "correlation_id": "corr-142-referral",
+   "type": "finding.published",
+   "source": "macie",
+   "occurred_at": "2026-11-17T22:31:24.000Z",
+   "ingested_at": "2026-11-17T22:31:42.000Z",
+   "summary": "Macie published SensitiveData:S3Object/Multiple",
+   "actor": null,
+   "resource": "fnd-macie-0142",
+   "evidence_ids": [
+    "EV-142-FND"
+   ],
+   "provenance": "synthetic_fixture"
+  },
+  {
+   "id": "evt-142-05",
+   "org_id": "org-riverside",
+   "case_id": "CS-2026-0142",
+   "correlation_id": "corr-142-referral",
+   "type": "investigation.created",
+   "source": "application",
+   "occurred_at": "2026-11-17T22:31:45.000Z",
+   "ingested_at": "2026-11-17T22:31:45.000Z",
+   "summary": "Investigation CS-2026-0142 opened from finding",
+   "actor": "system",
+   "resource": "CS-2026-0142",
+   "evidence_ids": [],
+   "provenance": "synthetic_fixture"
+  },
+  {
+   "id": "evt-142-06",
+   "org_id": "org-riverside",
+   "case_id": "CS-2026-0142",
+   "correlation_id": "corr-142-referral",
+   "type": "access.evaluated",
+   "source": "application",
+   "occurred_at": "2026-11-17T22:40:00.000Z",
+   "ingested_at": "2026-11-17T22:40:00.000Z",
+   "summary": "Specialist read access evaluated: ALLOW via active referral grant",
+   "actor": "u-specialist",
+   "resource": "spc-referral-letter",
+   "evidence_ids": [
+    "EV-142-AUTHZ-1"
+   ],
+   "provenance": "synthetic_fixture"
+  },
+  {
+   "id": "evt-142-07",
+   "org_id": "org-riverside",
+   "case_id": "CS-2026-0142",
+   "correlation_id": "corr-142-referral",
+   "type": "review.note_added",
+   "source": "reviewer",
+   "occurred_at": "2026-11-17T22:48:00.000Z",
+   "ingested_at": "2026-11-17T22:48:00.000Z",
+   "summary": "Analyst confirmed object resides in private prefix",
+   "actor": "u-analyst",
+   "resource": "CS-2026-0142",
+   "evidence_ids": [],
+   "provenance": "synthetic_fixture"
+  },
+  {
+   "id": "evt-138-01",
+   "org_id": "org-riverside",
+   "case_id": "CS-2026-0138",
+   "correlation_id": "corr-138",
+   "type": "finding.published",
+   "source": "macie",
+   "occurred_at": "2026-11-17T10:45:00.000Z",
+   "ingested_at": "2026-11-17T10:45:24.000Z",
+   "summary": "Macie published SensitiveData:S3Object/Personal",
+   "actor": null,
+   "resource": "fnd-macie-0138",
+   "evidence_ids": [],
+   "provenance": "synthetic_fixture"
+  },
+  {
+   "id": "evt-138-02",
+   "org_id": "org-riverside",
+   "case_id": "CS-2026-0138",
+   "correlation_id": "corr-138",
+   "type": "investigation.created",
+   "source": "application",
+   "occurred_at": "2026-11-17T10:46:00.000Z",
+   "ingested_at": "2026-11-17T10:46:00.000Z",
+   "summary": "Investigation CS-2026-0138 opened",
+   "actor": "system",
+   "resource": "CS-2026-0138",
+   "evidence_ids": [],
+   "provenance": "synthetic_fixture"
+  },
+  {
+   "id": "evt-145-01",
+   "org_id": "org-riverside",
+   "case_id": "CS-2026-0145",
+   "correlation_id": "corr-145",
+   "type": "finding.published",
+   "source": "guardduty",
+   "occurred_at": "2026-11-17T17:00:00.000Z",
+   "ingested_at": "2026-11-17T17:01:00.000Z",
+   "summary": "Fixture GuardDuty finding: Block Public Access disabled",
+   "actor": null,
+   "resource": "fnd-gd-0145",
+   "evidence_ids": [],
+   "provenance": "synthetic_fixture"
+  },
+  {
+   "id": "evt-145-02",
+   "org_id": "org-riverside",
+   "case_id": "CS-2026-0145",
+   "correlation_id": "corr-145",
+   "type": "finding.published",
+   "source": "security_hub",
+   "occurred_at": "2026-11-17T17:10:00.000Z",
+   "ingested_at": "2026-11-17T17:11:00.000Z",
+   "summary": "Fixture Security Hub control S3.5 FAILED",
+   "actor": null,
+   "resource": "fnd-sh-0146",
+   "evidence_ids": [],
+   "provenance": "synthetic_fixture"
+  },
+  {
+   "id": "evt-145-03",
+   "org_id": "org-riverside",
+   "case_id": "CS-2026-0145",
+   "correlation_id": "corr-145",
+   "type": "investigation.created",
+   "source": "application",
+   "occurred_at": "2026-11-17T20:02:00.000Z",
+   "ingested_at": "2026-11-17T20:02:00.000Z",
+   "summary": "Investigation CS-2026-0145 opened",
+   "actor": "system",
+   "resource": "CS-2026-0145",
+   "evidence_ids": [],
+   "provenance": "synthetic_fixture"
+  }
+ ],
+ "evidence": [
+  {
+   "id": "EV-142-SPC",
+   "org_id": "org-riverside",
+   "case_id": "CS-2026-0142",
+   "kind": "specimen",
+   "target_id": "spc-referral-letter",
+   "label": "Specimen metadata",
+   "summary": "Referral_Letter.pdf, 1 page, SSE-KMS (alias/careshield-demo-data)",
+   "provenance": "synthetic_fixture"
+  },
+  {
+   "id": "EV-142-FND",
+   "org_id": "org-riverside",
+   "case_id": "CS-2026-0142",
+   "kind": "finding",
+   "target_id": "fnd-macie-0142",
+   "label": "Macie finding",
+   "summary": "NAME \u00d72, DATE_OF_BIRTH \u00d71, CUSTOM:CSMED_IDENTIFIER \u00d71 on page 1",
+   "provenance": "synthetic_fixture"
+  },
+  {
+   "id": "EV-142-AUTHZ-1",
+   "org_id": "org-riverside",
+   "case_id": "CS-2026-0142",
+   "kind": "authorisation_decision",
+   "target_id": "authz-142-1",
+   "label": "Authorisation decision",
+   "summary": "Specialist view ALLOWED by active grant",
+   "provenance": "synthetic_fixture"
+  },
+  {
+   "id": "EV-142-ENC",
+   "org_id": "org-riverside",
+   "case_id": "CS-2026-0142",
+   "kind": "configuration",
+   "target_id": "spc-referral-letter",
+   "label": "Encryption configuration",
+   "summary": "aws:kms with bucket key; not verified against a live HeadObject",
+   "provenance": "synthetic_fixture"
+  },
+  {
+   "id": "EV-138-FND",
+   "org_id": "org-riverside",
+   "case_id": "CS-2026-0138",
+   "kind": "finding",
+   "target_id": "fnd-macie-0138",
+   "label": "Macie finding",
+   "summary": "NAME \u00d73, DATE_OF_BIRTH \u00d71, ADDRESS \u00d71",
+   "provenance": "synthetic_fixture"
+  },
+  {
+   "id": "EV-145-GD",
+   "org_id": "org-riverside",
+   "case_id": "CS-2026-0145",
+   "kind": "finding",
+   "target_id": "fnd-gd-0145",
+   "label": "GuardDuty finding (fixture)",
+   "summary": "Block Public Access disabled on test bucket",
+   "provenance": "synthetic_fixture"
+  },
+  {
+   "id": "EV-145-SH",
+   "org_id": "org-riverside",
+   "case_id": "CS-2026-0145",
+   "kind": "finding",
+   "target_id": "fnd-sh-0146",
+   "label": "Security Hub control (fixture)",
+   "summary": "S3.5 SSL-only requests FAILED",
+   "provenance": "synthetic_fixture"
+  }
+ ],
+ "annotations": [
+  {
+   "id": "ann-142-name",
+   "specimen_id": "spc-referral-letter",
+   "detection_type": "NAME",
+   "label": "Patient name",
+   "page": 1,
+   "basis": "demo_fixture_coordinates",
+   "x": 0.27,
+   "y": 0.215,
+   "w": 0.3,
+   "h": 0.03,
+   "masked_preview": "A\u2022\u2022\u2022 E\u2022\u2022\u2022\u2022\u2022\u2022"
+  },
+  {
+   "id": "ann-142-dob",
+   "specimen_id": "spc-referral-letter",
+   "detection_type": "DATE_OF_BIRTH",
+   "label": "Date of birth",
+   "page": 1,
+   "basis": "demo_fixture_coordinates",
+   "x": 0.27,
+   "y": 0.255,
+   "w": 0.18,
+   "h": 0.03,
+   "masked_preview": "\u2022\u2022/\u2022\u2022/19\u2022\u2022"
+  },
+  {
+   "id": "ann-142-csmed",
+   "specimen_id": "spc-referral-letter",
+   "detection_type": "CUSTOM:CSMED_IDENTIFIER",
+   "label": "Synthetic medical reference",
+   "page": 1,
+   "basis": "demo_fixture_coordinates",
+   "x": 0.27,
+   "y": 0.295,
+   "w": 0.24,
+   "h": 0.03,
+   "masked_preview": "CSMED-\u2022\u2022\u2022\u202221"
+  },
+  {
+   "id": "ann-142-name2",
+   "specimen_id": "spc-referral-letter",
+   "detection_type": "NAME",
+   "label": "Patient name (closing)",
+   "page": 1,
+   "basis": "demo_fixture_coordinates",
+   "x": 0.15,
+   "y": 0.7,
+   "w": 0.28,
+   "h": 0.03,
+   "masked_preview": "A\u2022\u2022\u2022 E\u2022\u2022\u2022\u2022\u2022\u2022"
+  },
+  {
+   "id": "ann-138-name",
+   "specimen_id": "spc-patient-record",
+   "detection_type": "NAME",
+   "label": "Patient name",
+   "page": 1,
+   "basis": "macie_page_level",
+   "x": null,
+   "y": null,
+   "w": null,
+   "h": null,
+   "masked_preview": "Page-level finding"
+  }
+ ],
+ "grants": [
+  {
+   "id": "grant-142-specialist",
+   "org_id": "org-riverside",
+   "specimen_id": "spc-referral-letter",
+   "grantor_id": "u-gp",
+   "grantee_id": "u-specialist",
+   "purpose": "Specialist review of synthetic referral (demonstration)",
+   "permissions": [
+    "read"
+   ],
+   "valid_from": "2026-11-17T22:35:00.000Z",
+   "valid_until": "2027-11-17T22:35:00.000Z",
+   "status": "active",
+   "withdrawn_at": null,
+   "withdrawn_by": null,
+   "provenance": "synthetic_fixture"
+  }
+ ],
+ "consents": [
+  {
+   "id": "consent-142",
+   "org_id": "org-riverside",
+   "specimen_id": "spc-referral-letter",
+   "subject_ref": "SYN-PATIENT-0142",
+   "scope": "Share referral with named specialist for review",
+   "recorded_at": "2026-11-17T22:12:00.000Z",
+   "withdrawn_at": null,
+   "provenance": "synthetic_fixture"
+  }
+ ],
+ "decisions": [
+  {
+   "id": "authz-142-1",
+   "org_id": "org-riverside",
+   "principal_id": "u-specialist",
+   "action": "document:view",
+   "resource_id": "spc-referral-letter",
+   "decision": "allow",
+   "reasons": [
+    "policy:specialist-active-referral-grant",
+    "grant:grant-142-specialist"
+   ],
+   "grant_id": "grant-142-specialist",
+   "evaluated_at": "2026-11-17T22:40:00.000Z",
+   "correlation_id": "corr-142-referral",
+   "engine": "local_policy",
+   "provenance": "synthetic_fixture"
+  }
+ ],
+ "reviews": [
+  {
+   "id": "rev-142-1",
+   "org_id": "org-riverside",
+   "case_id": "CS-2026-0142",
+   "reviewer_id": "u-analyst",
+   "decision": "note",
+   "note": "Confirmed object resides in private intake prefix; no public ACL observed in fixture configuration.",
+   "target_id": null,
+   "created_at": "2026-11-17T22:48:00.000Z"
+  }
+ ],
+ "previews": {
+  "spc-referral-letter": [
+   {
+    "y": 0.06,
+    "x": 0.08,
+    "text": "RIVERSIDE HEALTH LABORATORY \u2014 DEMONSTRATION ENVIRONMENT",
+    "kind": "heading"
+   },
+   {
+    "y": 0.095,
+    "x": 0.08,
+    "text": "SYNTHETIC DOCUMENT \u00b7 NOT A REAL PATIENT \u00b7 FOR SECURITY DEMONSTRATION ONLY",
+    "kind": "notice"
+   },
+   {
+    "y": 0.15,
+    "x": 0.08,
+    "text": "Specialist Referral",
+    "kind": "title"
+   },
+   {
+    "y": 0.215,
+    "x": 0.08,
+    "text": "Patient",
+    "kind": "label"
+   },
+   {
+    "y": 0.255,
+    "x": 0.08,
+    "text": "Date of birth",
+    "kind": "label"
+   },
+   {
+    "y": 0.295,
+    "x": 0.08,
+    "text": "Medical reference",
+    "kind": "label"
+   },
+   {
+    "y": 0.36,
+    "x": 0.08,
+    "text": "Dear Specialist,",
+    "kind": "body"
+   },
+   {
+    "y": 0.4,
+    "x": 0.08,
+    "text": "Thank you for reviewing this synthetic referral. It was generated to demonstrate",
+    "kind": "body"
+   },
+   {
+    "y": 0.43,
+    "x": 0.08,
+    "text": "privacy discovery and access-control workflows and describes no real person.",
+    "kind": "body"
+   },
+   {
+    "y": 0.48,
+    "x": 0.08,
+    "text": "Reason for referral: specialist opinion requested (synthetic scenario).",
+    "kind": "body"
+   },
+   {
+    "y": 0.51,
+    "x": 0.08,
+    "text": "Relevant history: summarised in the attached synthetic clinical notes.",
+    "kind": "body"
+   },
+   {
+    "y": 0.56,
+    "x": 0.08,
+    "text": "Access to this referral is limited to the named specialist for the stated purpose.",
+    "kind": "body"
+   },
+   {
+    "y": 0.62,
+    "x": 0.08,
+    "text": "Kind regards,",
+    "kind": "body"
+   },
+   {
+    "y": 0.65,
+    "x": 0.08,
+    "text": "Referring clinician (synthetic GP)",
+    "kind": "body"
+   },
+   {
+    "y": 0.7,
+    "x": 0.08,
+    "text": "Re:",
+    "kind": "label"
+   },
+   {
+    "y": 0.9,
+    "x": 0.08,
+    "text": "Generated by the CareShield synthetic data generator \u00b7 deterministic fixture",
+    "kind": "notice"
+   }
+  ]
+ }
+}
