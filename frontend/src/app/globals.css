@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+/*
+ * CareShield AI — The Privacy Laboratory design system.
+ * Porcelain surfaces, restrained lavender–blue atmosphere, precise borders.
+ * Evidence, forms and tables always sit on solid, highly legible surfaces.
+ */
+
+@theme {
+  /* Surfaces */
+  --color-porcelain: #f8f9fc;
+  --color-surface: #ffffff;
+  --color-surface-blue: #eef3fc;
+  --color-surface-lavender: #f3effb;
+
+  /* Text */
+  --color-ink: #243451;
+  --color-slate: #64748b;
+  --color-slate-strong: #4a5872; /* AA-safe secondary text on porcelain */
+
+  /* Lines */
+  --color-line: #e3e9f3;
+  --color-line-strong: #cfd8e8;
+
+  /* Accents */
+  --color-violet: #7966dd;
+  --color-violet-strong: #5d4bc4; /* AA text on white */
+  --color-clinical: #749ae8;
+  --color-clinical-strong: #3f67c0;
+  --color-lavender: #b4a1f0;
+  --color-cyan: #97cbe8;
+
+  /* Status (always paired with icon + label, never colour alone) */
+  --color-success: #4fb68b;
+  --color-success-strong: #23795a;
+  --color-success-soft: #e6f5ee;
+  --color-warning: #e9ac57;
+  --color-warning-strong: #92590f;
+  --color-warning-soft: #fcf2e3;
+  --color-critical: #e67390;
+  --color-critical-strong: #b02f52;
+  --color-critical-soft: #fcebef;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --radius-panel: 20px;
+  --radius-rail: 26px;
+
+  --shadow-panel: 0 1px 2px rgb(36 52 81 / 0.04), 0 8px 24px -12px rgb(36 52 81 / 0.12);
+  --shadow-rail: 0 1px 2px rgb(36 52 81 / 0.05), 0 18px 48px -18px rgb(62 56 140 / 0.28);
+  --shadow-lift: 0 2px 4px rgb(36 52 81 / 0.05), 0 20px 40px -20px rgb(62 56 140 / 0.32);
+
+  --ease-lab: cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  background: var(--color-porcelain);
+}
+
+body {
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  background-color: var(--color-porcelain);
+  /* Atmospheric gradient confined to the canvas background. */
+  background-image:
+    radial-gradient(1100px 620px at 12% -8%, rgb(180 161 240 / 0.22), transparent 62%),
+    radial-gradient(900px 560px at 96% 4%, rgb(116 154 232 / 0.16), transparent 60%),
+    radial-gradient(800px 600px at 60% 110%, rgb(151 203 232 / 0.12), transparent 60%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-violet);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: rgb(121 102 221 / 0.18);
+}
+
+@layer components {
+  .lab-panel {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-panel);
+    box-shadow: var(--shadow-panel);
+  }
+  .lab-eyebrow {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-slate-strong);
+  }
+  .lab-mono {
+    font-family: var(--font-mono);
+    font-feature-settings: "tnum" 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

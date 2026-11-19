@@ -6,8 +6,8 @@ Environment at project start (2026-11-19): no AWS CLI / credentials available on
 
 ## Phase 1 — Repository and application foundation
 - ✅ Repository, git identity, GitHub remote
-- ⬜ Frontend scaffold (Next.js, TS strict, Tailwind, Vitest, Playwright)
-- ⬜ Design system tokens (Privacy Laboratory palette)
+- ✅ Frontend scaffold (Next.js 16.4, TS strict, Tailwind 4, Vitest, Playwright desktop+mobile, security headers)
+- ✅ Design system tokens (Privacy Laboratory palette, AA-safe text variants, reduced-motion)
 - ⬜ AppShell, FloatingNavigation, header
 - ⬜ Page 01 Laboratory Overview
 - ⬜ Page 02 Privacy Discovery
