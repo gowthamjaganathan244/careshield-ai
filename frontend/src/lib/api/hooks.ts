@@ -5,6 +5,9 @@ import { z } from "zod";
 import { apiRequest } from "./client";
 import {
   Annotation,
+  ClassificationJob,
+  CustomIdentifier,
+  UploadPolicy,
   EnvironmentStatus,
   Graph,
   InvestigationDetail,
@@ -88,3 +91,29 @@ export const useOverviewGraph = () =>
     queryKey: queryKeys.overviewGraph,
     queryFn: ({ signal }) => apiRequest("/api/graph/overview", Graph, { signal }),
   });
+
+export type FindingFilters = { provider?: string; severity?: string; specimen_id?: string; detection_type?: string };
+
+export const useFindings = (filters: FindingFilters) => {
+  const qs = new URLSearchParams({ limit: "100" });
+  for (const [k, v] of Object.entries(filters)) if (v) qs.set(k, v);
+  return useQuery({
+    queryKey: ["findings", filters],
+    queryFn: ({ signal }) => apiRequest(`/api/findings?${qs.toString()}`, pageOf(SecurityFinding), { signal }),
+  });
+};
+
+export const useJobs = () =>
+  useQuery({
+    queryKey: ["jobs"],
+    queryFn: ({ signal }) => apiRequest("/api/classification-jobs?limit=50", pageOf(ClassificationJob), { signal }),
+  });
+
+export const useCustomIdentifiers = () =>
+  useQuery({
+    queryKey: ["custom-identifiers"],
+    queryFn: ({ signal }) => apiRequest("/api/custom-identifiers", z.array(CustomIdentifier), { signal }),
+  });
+
+export const useUploadPolicy = () =>
+  useQuery({ queryKey: ["upload-policy"], queryFn: ({ signal }) => apiRequest("/api/upload-policy", UploadPolicy, { signal }) });

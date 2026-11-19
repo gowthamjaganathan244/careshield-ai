@@ -12,7 +12,7 @@ Architecture decision (2026-11-19): AWS-native only — AWS SAM/CloudFormation f
 - ✅ Design system tokens (Privacy Laboratory palette, AA-safe text variants, reduced-motion)
 - ✅ AppShell, FloatingNavigation (rail + mobile dock), GlobalSearch (⌘K combobox), EnvironmentStatus, demo IdentitySwitcher, Zod-validated API client, TanStack Query; axe WCAG 2.2 AA check passes
 - ✅ Page 01 Laboratory Overview — environment facts (no false "protected" claims), Specimen Theatre carousel, grounded Privacy Risk Map (React Flow, lazy), active investigations, recent events, Consent & Secure Referral shortcut
-- ⬜ Page 02 Privacy Discovery
+- ✅ Page 02 Privacy Discovery — Specimen Dock secure upload (presigned POST / labelled local intake), targeted Macie jobs with real status polling + setup-required state, findings table with filters, CSMED custom identifier tests incl. false positives, budget-conscious scheduling notes
 - ⬜ Page 03 Specimen Investigation (Evidence Theatre)
 - ⬜ Page 04 Threat Intelligence
 - ⬜ Page 05 AI Security Analyst

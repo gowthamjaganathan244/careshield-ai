@@ -270,3 +270,69 @@ export type GraphEdge = z.infer<typeof GraphEdge>;
 
 export const Graph = z.object({ nodes: z.array(GraphNode), edges: z.array(GraphEdge), notes: z.array(z.string()) });
 export type Graph = z.infer<typeof Graph>;
+
+export const JobStatus = z.enum(["pending", "running", "complete", "failed", "cancelled"]);
+export type JobStatus = z.infer<typeof JobStatus>;
+
+export const ClassificationJob = z.object({
+  id: z.string(),
+  org_id: z.string(),
+  provider_job_id: z.string().nullable(),
+  name: z.string(),
+  status: JobStatus,
+  specimen_ids: z.array(z.string()),
+  custom_identifier_ids: z.array(z.string()),
+  created_by: z.string(),
+  created_at: z.string(),
+  completed_at: z.string().nullable(),
+  objects_scanned: z.number().nullable(),
+  objects_unsupported: z.number().nullable(),
+  status_reason: z.string().nullable(),
+  provenance: Provenance,
+});
+export type ClassificationJob = z.infer<typeof ClassificationJob>;
+
+export const JobRefresh = z.object({
+  job: ClassificationJob,
+  findings_created: z.number(),
+  findings_duplicate: z.number(),
+  invalid_findings: z.number(),
+});
+
+export const CustomIdentifier = z.object({
+  id: z.string(),
+  org_id: z.string(),
+  name: z.string(),
+  regex: z.string(),
+  keywords: z.array(z.string()),
+  maximum_match_distance: z.number(),
+  description: z.string(),
+  provider_identifier_id: z.string().nullable(),
+  provenance: Provenance,
+});
+export type CustomIdentifier = z.infer<typeof CustomIdentifier>;
+
+export const IdentifierTestResult = z.object({
+  identifier_id: z.string(),
+  engine: z.enum(["amazon_macie", "local_regex_preview"]),
+  match_count: z.number(),
+  keyword_present: z.boolean(),
+  matches_masked: z.array(z.string()),
+  note: z.string(),
+});
+export type IdentifierTestResult = z.infer<typeof IdentifierTestResult>;
+
+export const UploadPolicy = z.object({ extensions: z.array(z.string()), max_bytes: z.number(), note: z.string() });
+export type UploadPolicy = z.infer<typeof UploadPolicy>;
+
+export const UploadAuthorisation = z.object({
+  upload_id: z.string(),
+  specimen_id: z.string(),
+  method: z.enum(["POST", "PUT"]),
+  url: z.string().url(),
+  fields: z.record(z.string(), z.string()),
+  expires_at: z.string(),
+  mode: z.enum(["s3_presigned_post", "local_intake"]),
+  max_bytes: z.number(),
+});
+export type UploadAuthorisation = z.infer<typeof UploadAuthorisation>;
