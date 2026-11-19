@@ -336,3 +336,114 @@ export const UploadAuthorisation = z.object({
   max_bytes: z.number(),
 });
 export type UploadAuthorisation = z.infer<typeof UploadAuthorisation>;
+
+export const PreviewLine = z.object({
+  y: z.number(),
+  x: z.number(),
+  text: z.string(),
+  kind: z.enum(["heading", "title", "notice", "label", "body"]),
+});
+export type PreviewLine = z.infer<typeof PreviewLine>;
+
+export const DocumentPreview = z.object({
+  specimen_id: z.string(),
+  available: z.boolean(),
+  pages: z.number(),
+  lines: z.array(PreviewLine),
+  note: z.string(),
+});
+export type DocumentPreview = z.infer<typeof DocumentPreview>;
+
+export const ReferralAccessGrant = z.object({
+  id: z.string(),
+  org_id: z.string(),
+  specimen_id: z.string(),
+  grantor_id: z.string(),
+  grantee_id: z.string(),
+  purpose: z.string(),
+  permissions: z.array(z.string()),
+  valid_from: z.string(),
+  valid_until: z.string(),
+  status: z.enum(["active", "withdrawn", "expired"]),
+  withdrawn_at: z.string().nullable(),
+  withdrawn_by: z.string().nullable(),
+  provenance: Provenance,
+});
+export type ReferralAccessGrant = z.infer<typeof ReferralAccessGrant>;
+
+export const AuthorisationDecision = z.object({
+  id: z.string(),
+  org_id: z.string(),
+  principal_id: z.string(),
+  action: z.string(),
+  resource_id: z.string(),
+  decision: z.enum(["allow", "deny"]),
+  reasons: z.array(z.string()),
+  grant_id: z.string().nullable(),
+  evaluated_at: z.string(),
+  correlation_id: z.string(),
+  engine: z.string(),
+  provenance: Provenance,
+});
+export type AuthorisationDecision = z.infer<typeof AuthorisationDecision>;
+
+export const ConsentRecord = z.object({
+  id: z.string(),
+  org_id: z.string(),
+  specimen_id: z.string(),
+  subject_ref: z.string(),
+  scope: z.string(),
+  recorded_at: z.string(),
+  withdrawn_at: z.string().nullable(),
+  provenance: Provenance,
+});
+export type ConsentRecord = z.infer<typeof ConsentRecord>;
+
+export const PostureCheck = z.object({
+  key: z.string(),
+  label: z.string(),
+  status: z.enum(["passed", "failed", "not_evaluated", "error"]),
+  detail: z.string(),
+});
+export type PostureCheck = z.infer<typeof PostureCheck>;
+
+export const AccessEvidence = z.object({
+  specimen_id: z.string().nullable(),
+  owner_id: z.string().nullable(),
+  grants: z.array(ReferralAccessGrant),
+  decisions: z.array(AuthorisationDecision),
+  application_policy: z.array(z.object({ action: z.string(), roles: z.array(z.string()), conditions: z.string() })),
+  iam: z.object({ status: z.enum(["verified", "not_evaluated"]), detail: z.string() }),
+  public_access: z.enum(["not_public_verified", "not_evaluated"]),
+  note: z.string(),
+});
+export type AccessEvidence = z.infer<typeof AccessEvidence>;
+
+export const EncryptionEvidence = z.object({
+  specimen_id: z.string().nullable(),
+  object_encryption: EncryptionInfo.nullable(),
+  bucket_checks: z.array(PostureCheck),
+  verified: z.boolean(),
+  note: z.string(),
+});
+export type EncryptionEvidence = z.infer<typeof EncryptionEvidence>;
+
+export const ConsentEvidence = z.object({
+  consents: z.array(ConsentRecord),
+  grants: z.array(ReferralAccessGrant),
+  decisions: z.array(AuthorisationDecision),
+  note: z.string(),
+});
+export type ConsentEvidence = z.infer<typeof ConsentEvidence>;
+
+export const ReviewDecision = z.object({
+  id: z.string(),
+  org_id: z.string(),
+  case_id: z.string(),
+  reviewer_id: z.string(),
+  decision: z.enum(["note", "approve", "reject", "request_changes"]),
+  note: z.string(),
+  target_id: z.string().nullable(),
+  created_at: z.string(),
+});
+export type ReviewDecision = z.infer<typeof ReviewDecision>;

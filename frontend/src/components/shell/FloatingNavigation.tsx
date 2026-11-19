@@ -9,9 +9,14 @@ import { IdentityBadge } from "./IdentityBadge";
 
 type Props = { expanded: boolean; onToggle: () => void };
 
-/** Fixed, detached, rounded navigation rail (desktop/tablet) and floating dock (mobile). */
-export function FloatingNavigation({ expanded, onToggle }: Props) {
+/** Reads the current path (must render inside <Suspense> for dynamic routes). */
+export function FloatingNavigation(props: Props) {
   const pathname = usePathname() ?? "/";
+  return <FloatingNavigationView {...props} pathname={pathname} />;
+}
+
+/** Fixed, detached, rounded navigation rail (desktop/tablet) and floating dock (mobile). */
+export function FloatingNavigationView({ expanded, onToggle, pathname }: Props & { pathname: string }) {
 
   return (
     <>

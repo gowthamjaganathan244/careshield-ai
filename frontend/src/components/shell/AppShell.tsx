@@ -1,10 +1,10 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { useStoredValue } from "@/lib/useStoredValue";
 import { EnvironmentStatus } from "./EnvironmentStatus";
-import { FloatingNavigation } from "./FloatingNavigation";
+import { FloatingNavigation, FloatingNavigationView } from "./FloatingNavigation";
 import { GlobalSearch } from "./GlobalSearch";
 import { IdentitySwitcher } from "./IdentitySwitcher";
 
@@ -23,7 +23,9 @@ export function AppShell({ children }: { children: ReactNode }) {
       >
         Skip to content
       </a>
-      <FloatingNavigation expanded={expanded} onToggle={toggle} />
+      <Suspense fallback={<FloatingNavigationView expanded={expanded} onToggle={toggle} pathname="" />}>
+        <FloatingNavigation expanded={expanded} onToggle={toggle} />
+      </Suspense>
       <div
         className={cn(
           "transition-[padding] duration-200 ease-[var(--ease-lab)]",

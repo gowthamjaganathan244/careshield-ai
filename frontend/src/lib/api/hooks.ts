@@ -4,6 +4,11 @@ import { useQuery } from "@tanstack/react-query";
 import { z } from "zod";
 import { apiRequest } from "./client";
 import {
+  AccessEvidence,
+  ConsentEvidence,
+  DocumentPreview,
+  EncryptionEvidence,
+  ReviewDecision,
   Annotation,
   ClassificationJob,
   CustomIdentifier,
@@ -117,3 +122,23 @@ export const useCustomIdentifiers = () =>
 
 export const useUploadPolicy = () =>
   useQuery({ queryKey: ["upload-policy"], queryFn: ({ signal }) => apiRequest("/api/upload-policy", UploadPolicy, { signal }) });
+
+const caseQuery = <T extends z.ZodType>(caseId: string, path: string, schema: T) =>
+  ({
+    queryKey: ["investigations", caseId, path],
+    queryFn: ({ signal }: { signal: AbortSignal }) =>
+      apiRequest(`/api/investigations/${encodeURIComponent(caseId)}/${path}`, schema, { signal }),
+  }) as const;
+
+export const useCaseAccess = (caseId: string) => useQuery(caseQuery(caseId, "access", AccessEvidence));
+export const useCaseEncryption = (caseId: string) => useQuery(caseQuery(caseId, "encryption", EncryptionEvidence));
+export const useCaseConsent = (caseId: string) => useQuery(caseQuery(caseId, "consent", ConsentEvidence));
+export const useCaseGraph = (caseId: string) => useQuery(caseQuery(caseId, "graph", Graph));
+export const useCaseReviews = (caseId: string) => useQuery(caseQuery(caseId, "reviews", z.array(ReviewDecision)));
+
+export const usePreview = (specimenId: string | null | undefined) =>
+  useQuery({
+    queryKey: ["documents", specimenId ?? "", "preview"],
+    enabled: Boolean(specimenId),
+    queryFn: ({ signal }) => apiRequest(`/api/documents/${encodeURIComponent(specimenId!)}/preview`, DocumentPreview, { signal }),
+  });
