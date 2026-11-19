@@ -1,0 +1,31 @@
+# Implementation Checklist
+
+Status legend: ✅ implemented & tested · 🟡 implemented, not yet verified against AWS · ⬜ not started · ⛔ blocked (external dependency)
+
+Environment at project start (2026-11-19): no AWS CLI / credentials available on the build machine. All AWS integrations are built as typed adapters with an explicitly labelled **synthetic fixture** mode until an AWS account is connected and deployment is approved.
+
+## Phase 1 — Repository and application foundation
+- ✅ Repository, git identity, GitHub remote
+- ⬜ Frontend scaffold (Next.js, TS strict, Tailwind, Vitest, Playwright)
+- ⬜ Design system tokens (Privacy Laboratory palette)
+- ⬜ AppShell, FloatingNavigation, header
+- ⬜ Page 01 Laboratory Overview
+- ⬜ Page 02 Privacy Discovery
+- ⬜ Page 03 Specimen Investigation (Evidence Theatre)
+- ⬜ Page 04 Threat Intelligence
+- ⬜ Page 05 AI Security Analyst
+- ⬜ Page 06 Audit & Compliance
+- ⬜ Backend scaffold (Python, Pydantic models, tests)
+- ⬜ Synthetic data generator
+
+## Phase 2 — Security foundation
+- ⬜ Terraform: KMS, S3, DynamoDB, Cognito, API Gateway, Lambda
+- ⬜ Secure upload (presigned, scoped) + authorised document access
+- ⛔ Real AWS verification (needs account + approval)
+
+## Phase 3 — Privacy Discovery (Macie)
+## Phase 4 — Evidence Theatre
+## Phase 5 — AI Security Analyst (Bedrock)
+## Phase 6 — Threat Intelligence (GuardDuty / Security Hub)
+## Phase 7 — Secure Referral (Verified Permissions)
+## Phase 8 — Hardening and portfolio completion
